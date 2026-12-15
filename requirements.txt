@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.*
+torchaudio==2.8.*
+faster-whisper==1.2.1
+transformers>=4.48,<5
+pandas
+nltk
+numpy>=2.1
+gdown>=5.2
+pillow>=10
+pillow-heif

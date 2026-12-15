@@ -1,0 +1,115 @@
+name: reel
+on:
+  push:
+    branches: [main]
+    paths: ['jobs/**']
+  workflow_dispatch:
+concurrency:
+  group: reel-${{ github.sha }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      count: ${{ steps.p.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: p
+        run: |
+          files=$(git diff --name-only --no-renames --diff-filter=AM HEAD~1 HEAD -- 'jobs/*.json' 2>/dev/null | tr '\n' ' ')
+          python3 - $files >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          inc = []
+          for f in sys.argv[1:]:
+              j = json.load(open(f))
+              heavy = j.get('step') not in ('volume', 'transfer', 'public') and (j.get('step') != 'render' or bool(j.get('verify')) or (j.get('cut_mode', 'natural') == 'natural' and j.get('recover', True)))
+              inc.append({'file': f, 'id': f.split('/')[-1][:-5], 'drive': j.get('drive_id', 'none'), 'heavy': 'yes' if heavy else 'no'})
+          print('matrix=' + json.dumps({'include': inc}))
+          print('count=' + str(len(inc)))
+          PY
+  run:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - name: Install
+        run: |
+          mkdir -p _out
+          if [ "${{ matrix.heavy }}" = "yes" ]; then
+            { pip install -r requirements.txt && pip install --no-deps whisperx==3.8.6 && python -m nltk.downloader -q punkt punkt_tab; } 2>&1 | tail -40 > _out/install-${{ matrix.id }}.txt
+          else
+            pip install -q -r requirements-render.txt 2>&1 | tail -20 > _out/install-${{ matrix.id }}.txt
+          fi
+          if grep -q '"url"' "${{ matrix.file }}"; then pip install -q -U yt-dlp; fi
+          if grep -qE '"sfx_auto"|"sfx_study"' "${{ matrix.file }}"; then
+            pip install --extra-index-url https://download.pytorch.org/whl/cpu "earshot[listen] @ git+https://github.com/Leonxlnx/earshot" requests 2>&1 | tail -30 > _out/install-earshot-${{ matrix.id }}.txt
+          fi
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Cache speech model
+        if: matrix.heavy == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: models-v2
+      - name: Cache earshot listening models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/earshot
+          key: earshot-models-v1
+      - name: Cache source video
+        uses: actions/cache@v4
+        with:
+          path: /tmp/reel/src-${{ matrix.drive }}
+          key: src-${{ matrix.drive }}
+      - name: Run
+        env:
+          OUT: ${{ github.workspace }}/_out
+          WORK: /tmp/reel
+          DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+          OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
+        run: |
+          set -o pipefail
+          python render.py ${{ matrix.file }} 2>&1 | grep -v 'frame=' | tail -200 > _out/run-log-${{ matrix.id }}.txt
+      - name: Publish results to the out branch
+        if: always()
+        run: |
+          for try in 1 2 3 4 5 6 7 8; do
+            rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
+            git init -q
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+            lease=""
+            if git fetch -q --depth 1 origin out 2>/dev/null; then
+              git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+              lease="--force-with-lease=out:$(git rev-parse FETCH_HEAD)"
+            fi
+            # keep the 15 most recently published jobs (order.txt lists them, newest last)
+            touch order.txt; grep -vx "${{ matrix.id }}" order.txt > o2 || true; echo "${{ matrix.id }}" >> o2; mv o2 order.txt
+            for d in */; do d=${d%/}; grep -qx "$d" <(tail -n 15 order.txt) || rm -rf "$d"; done
+            rm -f install-*.txt run-log-*.txt
+            rm -rf "./${{ matrix.id }}"
+            cp -r "$GITHUB_WORKSPACE/_out/." . 2>/dev/null || true
+            git checkout -q --orphan out
+            git add -A
+            git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "results ${{ matrix.id }}" || true
+            git push -q -f $lease origin out && break
+            sleep $((RANDOM % 8 + 3))
+          done

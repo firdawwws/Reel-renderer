@@ -1,0 +1,336 @@
+{
+ "name": "hhb-free-course",
+ "stage": "render",
+ "folder": "HHB Free Course",
+ "file": "HHB Free Course - final.mp4",
+ "parts": [
+  {
+   "drive_id": "1gFl5wIQtUo9AYsOLTry3HrZj9AYe4YN3"
+  },
+  {
+   "drive_id": "1mP0Rn2g1mGIazVafLCZJJ5qC-pOGuprS"
+  },
+  {
+   "drive_id": "1XHN-ZDhDpUCs8I0olnbJeDyJk9KjO--T"
+  },
+  {
+   "drive_id": "1lWrpUPvNufza0yF-VVFJzxk9Pn5ua6ui"
+  },
+  {
+   "drive_id": "1f71JNscpvLJYHeec5g1U5Xjx-MmRvTHX"
+  },
+  {
+   "drive_id": "1G9B2IcSVPnGXU7AJfWto3H9IXeH2kgfs"
+  }
+ ],
+ "gap": 0.45,
+ "pad_in": 0.1,
+ "pad_out": 0.2,
+ "cards": [
+  {
+   "part": 2,
+   "word": 0,
+   "num": 1,
+   "title": "What TikTok Shop Is"
+  },
+  {
+   "part": 3,
+   "word": 0,
+   "num": 2,
+   "title": "Getting Your Account Eligible"
+  },
+  {
+   "part": 4,
+   "word": 34,
+   "num": 3,
+   "title": "What TikTok Actually Pushes"
+  },
+  {
+   "part": 4,
+   "word": 2692,
+   "num": 4,
+   "title": "Finding Winning Products"
+  },
+  {
+   "part": 5,
+   "word": 27,
+   "num": 5,
+   "title": "Making Videos That Sell"
+  },
+  {
+   "part": 6,
+   "word": 27,
+   "num": 6,
+   "title": "Keeping It Halal"
+  },
+  {
+   "part": 6,
+   "word": 859,
+   "num": 7,
+   "title": "Fitting It Around Your Job"
+  },
+  {
+   "part": 6,
+   "word": 1891,
+   "num": 8,
+   "title": "Scaling Up"
+  }
+ ],
+ "marks": [
+  {
+   "part": 1,
+   "word": 19,
+   "label": "My story"
+  },
+  {
+   "part": 2,
+   "word": 0,
+   "label": "Module 1: What TikTok Shop Is",
+   "card": 1
+  },
+  {
+   "part": 2,
+   "word": 128,
+   "label": "How the money moves"
+  },
+  {
+   "part": 2,
+   "word": 362,
+   "label": "Why it beats dropshipping"
+  },
+  {
+   "part": 2,
+   "word": 697,
+   "label": "How a viral video pays"
+  },
+  {
+   "part": 2,
+   "word": 1132,
+   "label": "The game in 4 steps"
+  },
+  {
+   "part": 3,
+   "word": 0,
+   "label": "Module 2: Getting Your Account Eligible",
+   "card": 2
+  },
+  {
+   "part": 3,
+   "word": 155,
+   "label": "The organic method"
+  },
+  {
+   "part": 3,
+   "word": 198,
+   "label": "The suggested followers method"
+  },
+  {
+   "part": 4,
+   "word": 34,
+   "label": "Module 3: What TikTok Actually Pushes",
+   "card": 3
+  },
+  {
+   "part": 4,
+   "word": 285,
+   "label": "Rule #1: it can't look like an ad"
+  },
+  {
+   "part": 4,
+   "word": 440,
+   "label": "Breaking down a live winner"
+  },
+  {
+   "part": 4,
+   "word": 1351,
+   "label": "The buying intent scale"
+  },
+  {
+   "part": 4,
+   "word": 1820,
+   "label": "The test batch"
+  },
+  {
+   "part": 4,
+   "word": 2107,
+   "label": "UK vs US audiences"
+  },
+  {
+   "part": 4,
+   "word": 2222,
+   "label": "What kills a video"
+  },
+  {
+   "part": 4,
+   "word": 2692,
+   "label": "Module 4: Finding Winning Products",
+   "card": 4
+  },
+  {
+   "part": 4,
+   "word": 2726,
+   "label": "The product checklist"
+  },
+  {
+   "part": 4,
+   "word": 2868,
+   "label": "Price point & impulse buying"
+  },
+  {
+   "part": 4,
+   "word": 3110,
+   "label": "The shipping trick"
+  },
+  {
+   "part": 4,
+   "word": 3413,
+   "label": "Commission rates"
+  },
+  {
+   "part": 4,
+   "word": 3996,
+   "label": "Stock, evergreen & speed"
+  },
+  {
+   "part": 4,
+   "word": 4360,
+   "label": "Testing a product"
+  },
+  {
+   "part": 4,
+   "word": 4675,
+   "label": "Mistakes to avoid"
+  },
+  {
+   "part": 4,
+   "word": 4853,
+   "label": "Niches"
+  },
+  {
+   "part": 4,
+   "word": 5423,
+   "label": "Finding products for free"
+  },
+  {
+   "part": 5,
+   "word": 27,
+   "label": "Module 5: Making Videos That Sell",
+   "card": 5
+  },
+  {
+   "part": 5,
+   "word": 156,
+   "label": "The hook"
+  },
+  {
+   "part": 5,
+   "word": 905,
+   "label": "Hooks that work"
+  },
+  {
+   "part": 5,
+   "word": 1593,
+   "label": "Keeping them watching"
+  },
+  {
+   "part": 5,
+   "word": 1806,
+   "label": "The skeptic method"
+  },
+  {
+   "part": 5,
+   "word": 2354,
+   "label": "The video structure"
+  },
+  {
+   "part": 5,
+   "word": 2536,
+   "label": "The call to action"
+  },
+  {
+   "part": 5,
+   "word": 2923,
+   "label": "Filming setup"
+  },
+  {
+   "part": 5,
+   "word": 2998,
+   "label": "Reviewing your content"
+  },
+  {
+   "part": 6,
+   "word": 27,
+   "label": "Module 6: Keeping It Halal",
+   "card": 6
+  },
+  {
+   "part": 6,
+   "word": 359,
+   "label": "Never lie"
+  },
+  {
+   "part": 6,
+   "word": 536,
+   "label": "Halal in practice"
+  },
+  {
+   "part": 6,
+   "word": 859,
+   "label": "Module 7: Fitting It Around Your Job",
+   "card": 7
+  },
+  {
+   "part": 6,
+   "word": 1044,
+   "label": "An example week"
+  },
+  {
+   "part": 6,
+   "word": 1461,
+   "label": "When a video takes off"
+  },
+  {
+   "part": 6,
+   "word": 1891,
+   "label": "Module 8: Scaling Up",
+   "card": 8
+  },
+  {
+   "part": 6,
+   "word": 1945,
+   "label": "Seasons & Q4"
+  },
+  {
+   "part": 6,
+   "word": 2150,
+   "label": "Multiple accounts"
+  },
+  {
+   "part": 6,
+   "word": 2311,
+   "label": "Agencies & brand deals"
+  },
+  {
+   "part": 6,
+   "word": 2594,
+   "label": "Next steps"
+  }
+ ],
+ "only": [
+  "1",
+  "2:0:2",
+  "2:1:2",
+  "3",
+  "4:0:4",
+  "4:1:4",
+  "4:2:4",
+  "4:3:4",
+  "5:0:2",
+  "5:1:2",
+  "6:0:3",
+  "6:1:3",
+  "6:2:3"
+ ],
+ "lead_in": 1.5,
+ "retry": 4
+}

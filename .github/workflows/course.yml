@@ -1,0 +1,105 @@
+name: course
+on:
+  push:
+    branches: [main]
+    paths: ['course/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      cfg: ${{ steps.c.outputs.cfg }}
+      parts: ${{ steps.c.outputs.parts }}
+      stage: ${{ steps.c.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: c
+        run: |
+          cfg=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'course/*.json' | head -1)
+          echo "cfg=$cfg" >> "$GITHUB_OUTPUT"
+          parts="[]"
+          if [ -n "$cfg" ]; then parts=$(python3 -c "import json,sys;c=json.load(open(sys.argv[1]));print(json.dumps(c.get('only') or list(range(1,len(c['parts'])+1))))" "$cfg"); fi
+          echo "parts=$parts" >> "$GITHUB_OUTPUT"
+          if [ -n "$cfg" ]; then echo "stage=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['stage'])" "$cfg")" >> "$GITHUB_OUTPUT"; fi
+          echo "cfg $cfg parts $parts"
+  part:
+    needs: setup
+    if: needs.setup.outputs.cfg != '' && needs.setup.outputs.stage != 'review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(needs.setup.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install
+        run: |
+          mkdir -p _out
+          { pip install -r requirements.txt requests && pip install --no-deps whisperx==3.8.6 && python -m nltk.downloader -q punkt punkt_tab; } 2>&1 | tail -20
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: models-v2
+      - name: Run part
+        env:
+          OUT: ${{ github.workspace }}/_out
+          WORK: /tmp/reel
+          DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python course.py part ${{ needs.setup.outputs.cfg }} ${{ matrix.k }} 2>&1 | grep -v 'frame=' | tail -150
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p${{ strategy.job-index }}
+          path: _out
+  finish:
+    needs: [setup, part]
+    if: always() && needs.setup.outputs.cfg != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: _parts
+      - name: Join
+        env:
+          OUT: ${{ github.workspace }}/_out
+          WORK: /tmp/reel
+          DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install -q requests
+          if [ "${{ needs.setup.outputs.stage }}" = "review" ]; then python course.py review ${{ needs.setup.outputs.cfg }}; exit 0; fi
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          name=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['name'])" ${{ needs.setup.outputs.cfg }})
+          mkdir -p "_out/$name" && find _parts -type f -path "*/$name/*" -exec cp {} "_out/$name/" \;
+          python course.py finish ${{ needs.setup.outputs.cfg }} "_out/$name"
+      - name: Publish results to the out branch
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/outbranch && cd /tmp/outbranch
+          git init -q
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin out 2>/dev/null; then git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
+          cp -r "${{ github.workspace }}/_out/." . 2>/dev/null || true
+          git checkout -q --orphan out
+          git add -A
+          git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "course results ${{ github.sha }}" || true
+          git push -q -f origin out

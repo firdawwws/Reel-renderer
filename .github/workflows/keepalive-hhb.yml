@@ -1,0 +1,19 @@
+name: keep hhb-academy awake
+# Supabase pauses free projects that get too little database activity in a week.
+# This reads the tiny keep_alive table a few times a day.
+on:
+  schedule:
+    - cron: '17 3,11,19 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          URL: https://hmucahbqupnjcckcjywj.supabase.co
+          KEY: sb_publishable_3blmQka7aMHLqshNJiImSg_0_vfIHL4
+        run: |
+          code=$(curl -s -o out.json -w '%{http_code}' "$URL/rest/v1/keep_alive?select=id&limit=1" -H "apikey: $KEY")
+          echo "keep_alive read: $code $(cat out.json)"
+          [ "$code" = "200" ]
