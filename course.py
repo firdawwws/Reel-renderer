@@ -211,37 +211,57 @@ def prep_deskcam(src, cfg, k, st):
     cs = float(L.get('cam_scale', 1.1))
     cwo, cho = int(cw * cs) // 2 * 2, int(ch * cs) // 2 * 2
     fc.append(f"[s2]crop={cw}:{ch}:{cx}:{cy},scale={cwo}:{cho}:flags=lanczos[cam]")
-    fc.append(f"[{last}][cam]overlay=0:{H - cho}[n]")
-    last = 'n'
     inputs = ['-i', src]
+    rad, pad, bgc = 36, 40, L.get('bg', '0xF5F3EF')
+    def rr(w, h, out, r=rad):  # bg-coloured frame with a transparent rounded hole (gives rounded corners)
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c={bgc}:s={w}x{h},format=rgba', '-frames:v', '1', '-vf',
+              f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(max(0,{r}-X)+max(0,X-(W-1-{r})),max(0,{r}-Y)+max(0,Y-(H-1-{r}))),{r}),0,255)'", out])
+    def shadow(w, h, out, r=rad):
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c=black:s={w + 2 * pad}x{h + 2 * pad},format=rgba', '-frames:v', '1', '-vf',
+              f"geq=r=0:g=0:b=0:a='if(lte(hypot(max(0,{r + pad}-X)+max(0,X-(W-1-{r + pad})),max(0,{r + pad}-Y)+max(0,Y-(H-1-{r + pad}))),{r}),70,0)',gblur=sigma=18", out])
+    if L.get('frame'):
+        # side by side, nothing overlapping: webcam card bottom-left, board card filling the rest, on a clean background
+        m = int(L.get('margin', 40)); r2 = 24
+        cxo = m; bxo = cxo + cwo + m; bwo = (W - m - bxo) // 2 * 2
+        bho = min(H - 2 * m, int(bwo * bh / bw)) // 2 * 2; byo = (H - bho) // 2   # true board shape, no stretch
+        cyo = byo + bho - cho                                                       # webcam bottom lines up with the board's
+        Q = {n: os.path.join(R.WORK, n + '.png') for n in ['fcol', 'fbg', 'fcamc', 'fbc', 'fcams', 'fbs']}
+        rr(cwo, cho, Q['fcamc'], r2); rr(bwo, bho, Q['fbc'], r2); shadow(cwo, cho, Q['fcams'], r2); shadow(bwo, bho, Q['fbs'], r2)
+        # one still background: colour + both card shadows (so the video stream drives the length)
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c={bgc}:s={W}x{H}', '-i', Q['fbs'], '-i', Q['fcams'], '-frames:v', '1',
+              '-filter_complex', f'[0][1]overlay={bxo - pad}:{byo - pad + 10}[a];[a][2]overlay={cxo - pad}:{cyo - pad + 10}', Q['fbg']])
+        ib = {}
+        for n in ['fbg', 'fbc', 'fcamc']:
+            ib[n] = len(inputs); inputs += ['-framerate', '30', '-loop', '1', '-i', Q[n]]
+        fc.append(f"[{last}]scale={bwo}:{bho}:flags=lanczos[bsm]")
+        fc.append(f"[{ib['fbg']}:v][bsm]overlay={bxo}:{byo}:shortest=1[f2];[f2][{ib['fbc']}:v]overlay={bxo}:{byo}[f3]")
+        fc.append(f"[f3][cam]overlay={cxo}:{cyo}[f5];[f5][{ib['fcamc']}:v]overlay={cxo}:{cyo}[n]")
+    else:
+        fc.append(f"[{last}][cam]overlay=0:{H - cho}[n]")
+    last = 'n'
     st['overlays'] = []
     ovs = [o for o in cfg.get('overlays', []) if o.get('part', 1) == k]
     if ovs:
         o = ovs[0]
         ph = source(o['drive_id']); pd = float(R.probe(ph)['format']['duration'])
         at = float(o['at']) + float(o.get('nudge', 0))
-        inputs += ['-i', ph]
+        iph = len(inputs); inputs += ['-i', ph]
         big = float(L.get('big_cam', 2.2))
         bcw, bch = int(cw * big) // 2 * 2, int(ch * big) // 2 * 2
         phh = int(H * 0.915) // 2 * 2; phw = int(phh * 1180 / 2556) // 2 * 2
-        gap, rad, pad, bgc = 70, 36, 40, L.get('bg', '0xF5F3EF')
+        gap = 70
         x0 = (W - bcw - phw - gap) // 2; cy0 = (H - bch) // 2; px0, py0 = x0 + bcw + gap, (H - phh) // 2
-        def rr(w, h, out):  # bg-coloured frame with a transparent rounded hole (gives rounded corners)
-            R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c={bgc}:s={w}x{h},format=rgba', '-frames:v', '1', '-vf',
-                  f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(max(0,{rad}-X)+max(0,X-(W-1-{rad})),max(0,{rad}-Y)+max(0,Y-(H-1-{rad}))),{rad}),0,255)'", out])
-        def shadow(w, h, out):
-            R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c=black:s={w + 2 * pad}x{h + 2 * pad},format=rgba', '-frames:v', '1', '-vf',
-                  f"geq=r=0:g=0:b=0:a='if(lte(hypot(max(0,{rad + pad}-X)+max(0,X-(W-1-{rad + pad})),max(0,{rad + pad}-Y)+max(0,Y-(H-1-{rad + pad}))),{rad}),70,0)',gblur=sigma=18", out])
         P = {n: os.path.join(R.WORK, n + '.png') for n in ['bgp', 'camc', 'phc', 'cams', 'phs']}
         R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c={bgc}:s={W}x{H}', '-frames:v', '1', P['bgp']])
         rr(bcw, bch, P['camc']); rr(phw, phh, P['phc']); shadow(bcw, bch, P['cams']); shadow(phw, phh, P['phs'])
+        ip = {}
         for n in ['bgp', 'camc', 'phc', 'cams', 'phs']:
-            inputs += ['-i', P[n]]
-        fc.append(f"[s3][2:v]overlay=0:0[bg]")
+            ip[n] = len(inputs); inputs += ['-i', P[n]]
+        fc.append(f"[s3][{ip['bgp']}:v]overlay=0:0[bg]")
         fc.append(f"[s4]crop={cw}:{ch}:{cx}:{cy},scale={bcw}:{bch}:flags=lanczos,unsharp=5:5:0.5[bigcam]")
-        fc.append(f"[1:v]fps=30,scale={phw}:{phh}:flags=lanczos,setsar=1,setpts=PTS-STARTPTS+{at:.3f}/TB[ph]")
-        fc.append(f"[bg][5:v]overlay={x0 - pad}:{cy0 - pad + 14}[q1];[q1][bigcam]overlay={x0}:{cy0}[q2];[q2][3:v]overlay={x0}:{cy0}[q3]")
-        fc.append(f"[q3][6:v]overlay={px0 - pad}:{py0 - pad + 14}[q4];[q4][ph]overlay={px0}:{py0}:eof_action=pass[q5];[q5][4:v]overlay={px0}:{py0}[p1]")
+        fc.append(f"[{iph}:v]fps=30,scale={phw}:{phh}:flags=lanczos,setsar=1,setpts=PTS-STARTPTS+{at:.3f}/TB[ph]")
+        fc.append(f"[bg][{ip['cams']}:v]overlay={x0 - pad}:{cy0 - pad + 14}[q1];[q1][bigcam]overlay={x0}:{cy0}[q2];[q2][{ip['camc']}:v]overlay={x0}:{cy0}[q3]")
+        fc.append(f"[q3][{ip['phs']}:v]overlay={px0 - pad}:{py0 - pad + 14}[q4];[q4][ph]overlay={px0}:{py0}:eof_action=pass[q5];[q5][{ip['phc']}:v]overlay={px0}:{py0}[p1]")
         fc.append(f"[n][p1]overlay=0:0:enable='between(t,{at:.3f},{at + pd:.3f})'[out]")
         last = 'out'
         st['overlays'].append({'at': round(at, 2), 'dur': round(pd, 1), 'sync': 'fixed', 'layout': 'split'})
