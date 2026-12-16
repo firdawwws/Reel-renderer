@@ -103,7 +103,7 @@ jobs:
             fi
             # keep the 40 most recently published jobs (order.txt lists them, newest last)
             touch order.txt; grep -vx "${{ matrix.id }}" order.txt > o2 || true; echo "${{ matrix.id }}" >> o2; mv o2 order.txt
-            for d in */; do d=${d%/}; grep -qx "$d" <(tail -n 40 order.txt) || rm -rf "$d"; done
+            head -n -40 order.txt | while read -r d; do [ -n "$d" ] && rm -rf "./$d"; done
             rm -f install-*.txt run-log-*.txt
             rm -rf "./${{ matrix.id }}"
             cp -r "$GITHUB_WORKSPACE/_out/." . 2>/dev/null || true
