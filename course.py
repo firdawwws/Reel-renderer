@@ -232,7 +232,7 @@ def prep_deskcam(src, cfg, k, st):
               '-filter_complex', f'[0][1]overlay={bxo - pad}:{byo - pad + 10}[a];[a][2]overlay={cxo - pad}:{cyo - pad + 10}', Q['fbg']])
         ib = {}
         for n in ['fbg', 'fbc', 'fcamc']:
-            ib[n] = len(inputs); inputs += ['-framerate', '30', '-loop', '1', '-i', Q[n]]
+            ib[n] = inputs.count('-i'); inputs += ['-framerate', '30', '-loop', '1', '-i', Q[n]]
         fc.append(f"[{last}]scale={bwo}:{bho}:flags=lanczos[bsm]")
         fc.append(f"[{ib['fbg']}:v][bsm]overlay={bxo}:{byo}:shortest=1[f2];[f2][{ib['fbc']}:v]overlay={bxo}:{byo}[f3]")
         fc.append(f"[f3][cam]overlay={cxo}:{cyo}[f5];[f5][{ib['fcamc']}:v]overlay={cxo}:{cyo}[n]")
@@ -245,7 +245,7 @@ def prep_deskcam(src, cfg, k, st):
         o = ovs[0]
         ph = source(o['drive_id']); pd = float(R.probe(ph)['format']['duration'])
         at = float(o['at']) + float(o.get('nudge', 0))
-        iph = len(inputs); inputs += ['-i', ph]
+        iph = inputs.count('-i'); inputs += ['-i', ph]
         big = float(L.get('big_cam', 2.2))
         bcw, bch = int(cw * big) // 2 * 2, int(ch * big) // 2 * 2
         phh = int(H * 0.915) // 2 * 2; phw = int(phh * 1180 / 2556) // 2 * 2
@@ -256,7 +256,7 @@ def prep_deskcam(src, cfg, k, st):
         rr(bcw, bch, P['camc']); rr(phw, phh, P['phc']); shadow(bcw, bch, P['cams']); shadow(phw, phh, P['phs'])
         ip = {}
         for n in ['bgp', 'camc', 'phc', 'cams', 'phs']:
-            ip[n] = len(inputs); inputs += ['-i', P[n]]
+            ip[n] = inputs.count('-i'); inputs += ['-i', P[n]]
         fc.append(f"[s3][{ip['bgp']}:v]overlay=0:0[bg]")
         fc.append(f"[s4]crop={cw}:{ch}:{cx}:{cy},scale={bcw}:{bch}:flags=lanczos,unsharp=5:5:0.5[bigcam]")
         fc.append(f"[{iph}:v]fps=30,scale={phw}:{phh}:flags=lanczos,setsar=1,setpts=PTS-STARTPTS+{at:.3f}/TB[ph]")
