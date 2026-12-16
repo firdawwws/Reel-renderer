@@ -92,7 +92,7 @@ jobs:
       - name: Publish results to the out branch
         if: always()
         run: |
-          for try in 1 2 3 4 5 6 7 8; do
+          for try in $(seq 1 25); do
             rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
             git init -q
             git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
@@ -101,9 +101,9 @@ jobs:
               git checkout -q FETCH_HEAD -- . 2>/dev/null || true
               lease="--force-with-lease=out:$(git rev-parse FETCH_HEAD)"
             fi
-            # keep the 15 most recently published jobs (order.txt lists them, newest last)
+            # keep the 40 most recently published jobs (order.txt lists them, newest last)
             touch order.txt; grep -vx "${{ matrix.id }}" order.txt > o2 || true; echo "${{ matrix.id }}" >> o2; mv o2 order.txt
-            for d in */; do d=${d%/}; grep -qx "$d" <(tail -n 15 order.txt) || rm -rf "$d"; done
+            for d in */; do d=${d%/}; grep -qx "$d" <(tail -n 40 order.txt) || rm -rf "$d"; done
             rm -f install-*.txt run-log-*.txt
             rm -rf "./${{ matrix.id }}"
             cp -r "$GITHUB_WORKSPACE/_out/." . 2>/dev/null || true
