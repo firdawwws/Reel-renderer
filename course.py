@@ -230,12 +230,16 @@ def prep_deskcam(src, cfg, k, st):
         # one still background: colour + both card shadows (so the video stream drives the length)
         R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c={bgc}:s={W}x{H}', '-i', Q['fbs'], '-i', Q['fcams'], '-frames:v', '1',
               '-filter_complex', f'[0][1]overlay={bxo - pad}:{byo - pad + 10}[a];[a][2]overlay={cxo - pad}:{cyo - pad + 10}', Q['fbg']])
-        ib = {}
-        for n in ['fbg', 'fbc', 'fcamc']:
-            ib[n] = inputs.count('-i'); inputs += ['-framerate', '30', '-loop', '1', '-i', Q[n]]
-        fc.append(f"[{last}]scale={bwo}:{bho}:flags=lanczos[bsm]")
-        fc.append(f"[{ib['fbg']}:v][bsm]overlay={bxo}:{byo}:shortest=1[f2];[f2][{ib['fbc']}:v]overlay={bxo}:{byo}[f3]")
-        fc.append(f"[f3][cam]overlay={cxo}:{cyo}[f5];[f5][{ib['fcamc']}:v]overlay={cxo}:{cyo}[n]")
+        # cut rounded holes where the cards go: one still frame laid on top (decoded once; looping PNGs made renders crawl)
+        def ins(x0, y0, w, h, r):
+            return (f"between(X,{x0},{x0 + w - 1})*between(Y,{y0},{y0 + h - 1})*lte(hypot(max(0,{x0 + r}-X)+max(0,X-{x0 + w - 1 - r}),"
+                    f"max(0,{y0 + r}-Y)+max(0,Y-{y0 + h - 1 - r})),{r})")
+        Q['ffr'] = os.path.join(R.WORK, 'ffr.png')
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-i', Q['fbg'], '-frames:v', '1', '-vf',
+              f"format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if({ins(bxo, byo, bwo, bho, r2)}+{ins(cxo, cyo, cwo, cho, r2)},0,255)'", Q['ffr']])
+        ifr = inputs.count('-i'); inputs += ['-i', Q['ffr']]
+        fc.append(f"[{last}]scale={bwo}:{bho}:flags=lanczos,pad={W}:{H}:{bxo}:{byo}:color={bgc}[pb]")
+        fc.append(f"[pb][cam]overlay={cxo}:{cyo}[pc];[pc][{ifr}:v]overlay=0:0[n]")
     else:
         fc.append(f"[{last}][cam]overlay=0:{H - cho}[n]")
     last = 'n'
