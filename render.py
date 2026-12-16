@@ -694,6 +694,38 @@ def render(job, src, outdir):
             'final_mb': round(os.path.getsize(final) / 1048576, 1), 'preview_mb': round(os.path.getsize(preview) / 1048576, 1)}, segs
 
 
+def listen(final, outdir, words, segs):
+    """Gemini hears the finished reel (same strict prompt as the long-form audit) and lists leftover retakes, restarts and cut-off sentences."""
+    import base64, requests, course
+    mp3 = os.path.join(WORK, 'listen.mp3')
+    sh(['ffmpeg', '-y', '-v', 'error', '-i', final, '-vn', '-ac', '1', '-ar', '24000', '-b:a', '64k', mp3])
+    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3], capture_output=True, text=True).stdout.strip() or 0)
+    b64 = base64.b64encode(open(mp3, 'rb').read()).decode()
+    prompt = course.AUDIT.replace('{t0:.0f}', '0').replace('{d:.0f}', f'{d:.0f}') + '\nThe video ends where the audio ends: also flag it if the very last sentence is chopped.'
+    res, used = None, None
+    for model in course.gemini_models()[:4]:
+        for attempt in range(3):
+            try:
+                r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', params={'key': os.environ['GEMINI_API_KEY']}, timeout=600,
+                                  json={'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/mp3', 'data': b64}}, {'text': prompt}]}],
+                                        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.1}})
+                if r.status_code in (429, 503):
+                    time.sleep(30); continue
+                r.raise_for_status()
+                res = json.loads(r.json()['candidates'][0]['content']['parts'][0]['text']); used = model
+                break
+            except Exception as e:
+                print('listen failed', model, e, flush=True); time.sleep(5)
+        if res is not None:
+            break
+    res = res or {'transcript': '', 'issues': [], 'failed': True}
+    if isinstance(res, list):
+        res = {'transcript': '', 'issues': res}
+    kept = [[i, w['t'], round(src_to_out(w['s'], segs), 2)] for i, w in enumerate(words) if not w.get('cut') and w['t'].strip()]
+    json.dump(dict(res, model=used, dur=round(d, 2), kept_words=kept), open(os.path.join(outdir, 'listen.json'), 'w'))
+    return {'issues': len(res.get('issues', [])), 'model': used, 'failed': bool(res.get('failed'))}
+
+
 def check(final, words, segs, verify=True):
     """Measure the result: leftover silences, and how far captions sit from the spoken words."""
     r = subprocess.run(['ffmpeg', '-v', 'info', '-i', final, '-af', 'silencedetect=noise=-35dB:d=0.35', '-f', 'null', '-'], capture_output=True, text=True)
@@ -1084,7 +1116,9 @@ def main(job_path):
                 import sfxauto
                 status['sfx_auto'] = dict(SFX_AUTO)
                 status['sfx_auto']['mix_check'] = sfxauto.check_mix(os.path.join(outdir, 'final.mp4'), SFX_AUTO.get('placed', []))
-            if job.get('drive_folder'):
+            if job.get('listen', True):  # always hear the result before it goes anywhere
+                status['listen'] = listen(os.path.join(outdir, 'final.mp4'), outdir, job['words'], segs)
+            if job.get('drive_folder') and job.get('upload', True):
                 fin = os.path.join(outdir, 'final.mp4')
                 if os.path.getsize(fin) > 40 * 1048576:  # big: resumable upload, and keep it out of the results branch
                     from course import drive_put
