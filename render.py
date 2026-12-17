@@ -897,6 +897,11 @@ def main(job_path):
             analyze.broll(job, outdir, status)
             status['ok'] = True
             raise StopIteration
+        if job.get('step') == 'ytcheck':  # which YouTube channel the saved consent belongs to
+            import yt_upload
+            status['channel'] = yt_upload.check()
+            status['ok'] = True
+            raise StopIteration
         os.makedirs(WORK, exist_ok=True)
         src = os.path.join(ROOT, job['file']) if job.get('file') else get_url(job['url']) if job.get('url') else join_videos(job['drive_ids']) if job.get('drive_ids') else get_video(job['drive_id'])
         info = probe(src)
@@ -919,6 +924,9 @@ def main(job_path):
                 t = int(sg.start); lines.append(f"[{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}] {sg.text.strip()}")
             open(os.path.join(outdir, 'segments.txt'), 'w').write('\n'.join(lines))
             status['segments'] = len(lines)
+        elif job.get('step') == 'youtube':  # upload straight from Drive to YouTube (no local internet needed)
+            import yt_upload
+            status['youtube'] = yt_upload.upload(src, job)
         elif job.get('step') == 'still':  # full-size frames at given times (layout mock-ups)
             status['stills'] = []
             for k, t in enumerate(job.get('times', [5])):
