@@ -75,6 +75,9 @@ class Voice:
 
 
 # ---------- segments ----------
+CUT_TAIL = 0.35  # seconds kept after the last word before cut words
+
+
 def build_segs(words, cut, voice, dur, lead_in=0.0, breaks=(), sent_pause=0.6, mid_pause=0.35, missed_speech=True, keep_upto=0.0):
     """Returns (segs, seg_first_word) with segs [(a, b)] in source seconds."""
     kept = [i for i in range(len(words)) if i not in cut]
@@ -112,7 +115,7 @@ def build_segs(words, cut, voice, dur, lead_in=0.0, breaks=(), sent_pause=0.6, m
         if nxt[3]:
             j = nxt[4]
             if wi is not None and wi + 1 in cut:  # cut words follow: stop before them
-                end = min(e + 0.35, max(e + 0.03, words[wi + 1]['s'] - 0.02))
+                end = min(e + CUT_TAIL, max(e + 0.03, words[wi + 1]['s'] - 0.02))
                 start = max(nxt[0] - 0.13, words[j - 1]['e'] + 0.02) if j and j - 1 in cut else nxt[0] - 0.13
                 start = min(start, nxt[0] - 0.02)
             else:  # break for a card, no cut words between

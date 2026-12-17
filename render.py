@@ -500,6 +500,7 @@ def render(job, src, outdir):
     if has_audio and job.get('cut_mode', 'natural') == 'natural':
         # natural cutting: keep each sentence's ending + ~0.5s, keep short pauses, trim only dead air
         import cutter
+        cutter.CUT_TAIL = float(job.get('cut_tail', 0.35))
         audio16 = load_wav16(src, 'refine.wav')
         if job.get('recover', False):  # off: it re-added a mistaken retake; re-listen gaps by hand instead
             words = recover_missed(words, audio16)
