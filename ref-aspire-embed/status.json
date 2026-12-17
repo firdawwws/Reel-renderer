@@ -1,0 +1,11 @@
+{
+ "job": "ref-aspire-embed",
+ "step": "fetchpage",
+ "started": "2026-12-17T13:12:02Z",
+ "saved": [
+  "page0.html",
+  "page1.html"
+ ],
+ "ok": true,
+ "finished": "2026-12-17T13:12:02Z"
+}

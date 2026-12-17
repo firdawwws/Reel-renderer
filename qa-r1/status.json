@@ -1,0 +1,9 @@
+{
+ "job": "qa-r1",
+ "step": "qa",
+ "started": "2026-12-17T19:36:32Z",
+ "ok": false,
+ "error": "KeyError: 'drive_id'",
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Reel-renderer/Reel-renderer/render.py\", line 901, in main\n    src = os.path.join(ROOT, job['file']) if job.get('file') else get_url(job['url']) if job.get('url') else join_videos(job['drive_ids']) if job.get('drive_ids') else get_video(job['drive_id'])\n                                                                                                                                                                                  ~~~^^^^^^^^^^^^\nKeyError: 'drive_id'\n",
+ "finished": "2026-12-17T19:36:32Z"
+}

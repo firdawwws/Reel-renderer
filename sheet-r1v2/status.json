@@ -1,0 +1,32 @@
+{
+ "job": "sheet-r1v2",
+ "step": "sheets",
+ "started": "2026-12-17T19:42:18Z",
+ "source": {
+  "duration": 57.35,
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "mb": 21.9
+ },
+ "sheets": [
+  "sheet00.jpg",
+  "sheet01.jpg",
+  "sheet02.jpg",
+  "sheet03.jpg",
+  "sheet04.jpg",
+  "sheet05.jpg",
+  "sheet06.jpg",
+  "sheet07.jpg",
+  "sheet08.jpg",
+  "sheet09.jpg",
+  "sheet10.jpg",
+  "sheet11.jpg",
+  "sheet12.jpg",
+  "sheet13.jpg",
+  "sheet14.jpg"
+ ],
+ "duration": 57.347,
+ "ok": true,
+ "finished": "2026-12-17T19:42:24Z"
+}

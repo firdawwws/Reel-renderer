@@ -1,0 +1,15 @@
+{
+ "job": "words-r1v2out",
+ "step": "words",
+ "started": "2026-12-17T20:22:59Z",
+ "source": {
+  "duration": 57.35,
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "mb": 21.9
+ },
+ "ranges": 1,
+ "ok": true,
+ "finished": "2026-12-17T20:23:09Z"
+}

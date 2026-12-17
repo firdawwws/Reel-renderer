@@ -1,0 +1,19 @@
+{
+ "job": "r4c-still",
+ "step": "still",
+ "started": "2026-12-17T13:20:53Z",
+ "source": {
+  "duration": 53.6,
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "mb": 17.2
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg",
+  "still2.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-17T13:20:57Z"
+}

@@ -1,0 +1,24 @@
+{
+ "job": "r4-open",
+ "step": "still",
+ "started": "2026-12-17T13:09:08Z",
+ "source": {
+  "duration": 53.6,
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "mb": 17.2
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg",
+  "still2.jpg",
+  "still3.jpg",
+  "still4.jpg",
+  "still5.jpg",
+  "still6.jpg",
+  "still7.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-17T13:09:13Z"
+}

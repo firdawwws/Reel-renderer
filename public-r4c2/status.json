@@ -1,0 +1,10 @@
+{
+ "job": "public-r4c2",
+ "step": "public",
+ "started": "2026-12-17T15:56:31Z",
+ "public": [
+  200
+ ],
+ "ok": true,
+ "finished": "2026-12-17T15:56:34Z"
+}

@@ -1,0 +1,40 @@
+{
+ "job": "d5623-all",
+ "step": "still",
+ "started": "2026-12-17T14:13:28Z",
+ "source": {
+  "duration": 62.26,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 82.7
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg",
+  "still2.jpg",
+  "still3.jpg",
+  "still4.jpg",
+  "still5.jpg",
+  "still6.jpg",
+  "still7.jpg",
+  "still8.jpg",
+  "still9.jpg",
+  "still10.jpg",
+  "still11.jpg",
+  "still12.jpg",
+  "still13.jpg",
+  "still14.jpg",
+  "still15.jpg",
+  "still16.jpg",
+  "still17.jpg",
+  "still18.jpg",
+  "still19.jpg",
+  "still20.jpg",
+  "still21.jpg",
+  "still22.jpg",
+  "still23.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-17T14:13:34Z"
+}

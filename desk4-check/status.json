@@ -1,0 +1,25 @@
+{
+ "job": "desk4-check",
+ "step": "still",
+ "started": "2026-12-17T14:13:39Z",
+ "source": {
+  "duration": 7.0,
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "mb": 6.4
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg",
+  "still2.jpg",
+  "still3.jpg",
+  "still4.jpg",
+  "still5.jpg",
+  "still6.jpg",
+  "still7.jpg",
+  "still8.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-17T14:13:48Z"
+}

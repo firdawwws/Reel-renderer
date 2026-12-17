@@ -1,0 +1,10 @@
+{
+ "job": "public-desk3",
+ "step": "public",
+ "started": "2026-12-17T13:40:58Z",
+ "public": [
+  200
+ ],
+ "ok": true,
+ "finished": "2026-12-17T13:41:00Z"
+}

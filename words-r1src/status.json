@@ -1,0 +1,15 @@
+{
+ "job": "words-r1src",
+ "step": "words",
+ "started": "2026-12-17T19:35:32Z",
+ "source": {
+  "duration": 109.22,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 157.9
+ },
+ "ranges": 1,
+ "ok": true,
+ "finished": "2026-12-17T19:35:38Z"
+}

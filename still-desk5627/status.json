@@ -1,0 +1,18 @@
+{
+ "job": "still-desk5627",
+ "step": "still",
+ "started": "2026-12-16T23:36:50Z",
+ "source": {
+  "duration": 60.35,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 86.9
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-16T23:36:52Z"
+}
