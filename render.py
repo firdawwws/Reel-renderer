@@ -978,6 +978,9 @@ def main(job_path):
                                        condition_on_previous_text=False, beam_size=5)
                 status['peek'].append({'range': [a, b], 'words': [[round(a + wd.start, 2), round(a + wd.end, 2), wd.word.strip(), round(wd.probability, 2)]
                                                                  for sg in part for wd in (sg.words or [])]})
+        elif job.get('step') == 'hear':  # listening check on a finished file (when the one inside render failed)
+            status['listen'] = listen(src, outdir, [], [])
+            status['ok'] = True
         elif job.get('step') == 'qa':  # listen to the first/last seconds of finished clips
             from faster_whisper import WhisperModel
             from reelref import get_file_cloud
