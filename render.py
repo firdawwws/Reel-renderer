@@ -590,6 +590,10 @@ def render(job, src, outdir):
                 p = os.path.join(tmp, f'img{k:03d}p{j}.png')
                 image_png(dict(it, w=float(it.get('w', 80)) * sc), p)
                 imgs.append((p, a + j / 30, a + (j + 1) / 30 - 0.001, 'fade', (0, 0), crop_png(p)))
+            if b > a + 8 / 30 + 0.05:  # then hold at full size until its end time (was missing: items vanished after the pop)
+                p = os.path.join(tmp, f'img{k:03d}h.png')
+                image_png(it, p)
+                imgs.append((p, a + 8 / 30, b, 'none', (0, 0), crop_png(p)))
             continue
         if b - a < 0.2:
             continue
