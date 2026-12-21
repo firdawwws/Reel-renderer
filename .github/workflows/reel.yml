@@ -95,8 +95,9 @@ jobs:
       - name: Publish results to the out branch
         if: always()
         run: |
+          set +e  # a rejected push must retry, not end the step
           for try in $(seq 1 25); do
-            rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
+            cd / && rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
             git init -q
             git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
             lease=""
