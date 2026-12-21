@@ -114,6 +114,9 @@ jobs:
             git checkout -q --orphan out
             git add -A
             git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "results ${{ matrix.id }}" || true
-            git push -q -f $lease origin out && break
+            if git push -q -f $lease origin out; then
+              sleep 8  # confirm the results are really on the branch (parallel pushes have dropped some)
+              git fetch -q --depth 1 origin out && git ls-tree --name-only FETCH_HEAD | grep -qx "${{ matrix.id }}" && break
+            fi
             sleep $((RANDOM % 8 + 3))
           done
