@@ -303,8 +303,10 @@ def snap_quiet(voice, t, win=0.25, direction=-1):
 
 def apply_cut_ranges(segs, fw, ranges, voice=None):
     """remove extra stretches of SOURCE time (found by listening), e.g. a retake the transcript missed"""
-    for x, y in ranges:
-        x, y = snap_quiet(voice, x, direction=-1), snap_quiet(voice, y, direction=1)
+    for r in ranges:
+        x, y = r[:2]
+        if len(r) < 3:   # a third value means "exactly here"
+            x, y = snap_quiet(voice, x, direction=-1), snap_quiet(voice, y, direction=1)
         ns, nf = [], []
         for (a, b), f in zip(segs, fw):
             if y <= a or x >= b:

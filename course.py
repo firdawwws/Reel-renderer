@@ -209,6 +209,8 @@ def prep_deskcam(src, cfg, k, st):
         for (t0_, x_), (t1_, _) in reversed(list(zip(L['board_steps'][:-1], L['board_steps'][1:]))):
             ex = f"if(lt(t,{t1_}),{x_},{ex})"
         paint = ''.join(f"drawbox=x=0:y={cy - 2}:w={w_}:h=ih:color={col}:t=fill:enable='gte(t,{a})*lt(t,{b})'," for a, b, col, w_ in L['fills'])
+        # private details (links, emails) painted out in the source picture: [from s, to s, x, y, w, h, colour]
+        paint += ''.join(f"drawbox=x={x_}:y={y_}:w={w_}:h={h_}:color={col}:t=fill:enable='gte(t,{a})*lt(t,{b})'," for a, b, x_, y_, w_, h_, col in L.get('hides', []))
         shp = f",unsharp=5:5:{L['sharpen']}" if L.get('sharpen') else ''
         fc = ["[0:v]fps=30,split=4[s1][s2][s3][s4]", f"[s1]{paint}crop={bw}:{bh}:'{ex}':{by},scale={W}:{H}:flags=lanczos{shp},setsar=1[b0]"]
     else:
@@ -598,7 +600,7 @@ def part(cfg_path, k):
                     'cards': [c for c in cfg.get('cards', []) if c['part'] == k],
                     'marks': [m for m in cfg.get('marks', []) if m['part'] == k],
                     'cut_ranges': [r for r in cfg.get('cut_ranges', []) if len(r) == 2 or r[2] == k]}
-            opts['cut_ranges'] = [r[:2] for r in opts['cut_ranges']]
+            opts['cut_ranges'] = [r[:2] + r[3:] for r in opts['cut_ranges']]
             if cfg['stage'] == 'audit':
                 st['audit'] = audit(src, words, cut, opts, outdir, k, cfg)
                 raise StopIteration
