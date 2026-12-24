@@ -1,0 +1,42 @@
+{
+ "name": "hhb-v315-clips",
+ "stage": "transcribe",
+ "folder": "HHB 315 Video",
+ "file": "clips.mp4",
+ "parts": [
+  {
+   "drive_id": "asset:src-v315/c1.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c2.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c3.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c4.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c5.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c6.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c7.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c8.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c9.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c10.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/c11.mp4"
+  }
+ ],
+ "retry": 1
+}
