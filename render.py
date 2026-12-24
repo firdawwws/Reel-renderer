@@ -932,6 +932,10 @@ def main(job_path):
             else:
                 shutil.copy(src, os.path.join(outdir, 'work' + os.path.splitext(job.get('name', '.mp4'))[1]))
             status['ok'] = True
+        elif job.get('step') == 'todrive':  # keep a copy of the source in Drive so later stages reuse it
+            from course import drive_put
+            status['drive'] = drive_put(src, job['drive_name'], job.get('drive_folder', 'Unsorted'))
+            status['ok'] = True
         elif job.get('step') == 'segments':  # fast timestamped transcript for long videos (chapters, descriptions)
             from faster_whisper import WhisperModel
             m = WhisperModel(job.get('model', 'base.en'), device='cpu', compute_type='int8')
