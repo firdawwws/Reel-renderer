@@ -806,6 +806,19 @@ def main(job_path):
                                                     headers={'Authorization': 'Bearer ' + tok}, timeout=60).status_code for t in job['trash']]
             status['ok'] = True
             raise StopIteration
+        if job.get('step') == 'sheetcsv':  # read tabs of a Google Sheet as CSV (for swipe files too big for the connector)
+            import requests
+            from course import drive_token
+            tok, _ = drive_token('Unsorted'); h = {'Authorization': 'Bearer ' + tok}
+            got = {}
+            for name in job['sheets']:
+                r = requests.get(f"https://docs.google.com/spreadsheets/d/{job['id']}/gviz/tq", params={'tqx': 'out:csv', 'sheet': name}, headers=h, timeout=60)
+                fn = re.sub(r'[^A-Za-z0-9]+', '_', name) + '.csv'
+                open(os.path.join(outdir, fn), 'w').write(r.text if r.ok else '')
+                got[name] = r.status_code
+            status['sheets'] = got
+            status['ok'] = all(c == 200 for c in got.values())
+            raise StopIteration
         if job.get('step') == 'public':  # anyone with the link can view (so Buffer can fetch the file)
             import requests
             from course import drive_token
