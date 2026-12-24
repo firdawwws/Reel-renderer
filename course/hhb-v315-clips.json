@@ -1,42 +1,45 @@
 {
- "name": "hhb-v315-clips",
+ "name": "hhb-v315-clips2",
  "stage": "transcribe",
  "folder": "HHB 315 Video",
  "file": "clips.mp4",
  "parts": [
   {
-   "drive_id": "asset:src-v315/c1.mp4"
+   "drive_id": "asset:src-v315/d1.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c2.mp4"
+   "drive_id": "asset:src-v315/d2.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c3.mp4"
+   "drive_id": "asset:src-v315/d3.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c4.mp4"
+   "drive_id": "asset:src-v315/d4.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c5.mp4"
+   "drive_id": "asset:src-v315/d5.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c6.mp4"
+   "drive_id": "asset:src-v315/d6.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c7.mp4"
+   "drive_id": "asset:src-v315/d7.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c8.mp4"
+   "drive_id": "asset:src-v315/d8.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c9.mp4"
+   "drive_id": "asset:src-v315/d9.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c10.mp4"
+   "drive_id": "asset:src-v315/d10.mp4"
   },
   {
-   "drive_id": "asset:src-v315/c11.mp4"
+   "drive_id": "asset:src-v315/d11.mp4"
+  },
+  {
+   "drive_id": "asset:src-v315/d12.mp4"
   }
  ],
- "retry": 1
+ "retry": 2
 }
