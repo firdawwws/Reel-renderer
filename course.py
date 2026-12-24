@@ -204,9 +204,17 @@ def prep_deskcam(src, cfg, k, st):
     cx, cy, cw, ch = L['cam']              # webcam rect in source px
     sx, sy = W / bw, H / bh
     zooms = L.get('zooms', [])
-    fc = [f"[0:v]fps=30,split=4[s1][s2][s3][s4]",
-          f"[s1]crop={bw}:{bh}:{bx}:{by},scale={W}:{H}:flags=lanczos,setsar=1,"
-          f"drawbox=x=0:y={int((cy - by) * sy) - 12}:w={int((cx + cw - bx) * sx) + 12}:h={H}:color={L.get('fill', '0xEEEEEB')}:t=fill[b0]"]
+    if L.get('board_steps'):  # the board crop follows the content: [start s, left edge]; the webcam area is painted out per section
+        ex = str(L['board_steps'][-1][1])
+        for (t0_, x_), (t1_, _) in reversed(list(zip(L['board_steps'][:-1], L['board_steps'][1:]))):
+            ex = f"if(lt(t,{t1_}),{x_},{ex})"
+        paint = ''.join(f"drawbox=x=0:y={cy - 2}:w={w_}:h=ih:color={col}:t=fill:enable='gte(t,{a})*lt(t,{b})'," for a, b, col, w_ in L['fills'])
+        shp = f",unsharp=5:5:{L['sharpen']}" if L.get('sharpen') else ''
+        fc = ["[0:v]fps=30,split=4[s1][s2][s3][s4]", f"[s1]{paint}crop={bw}:{bh}:'{ex}':{by},scale={W}:{H}:flags=lanczos{shp},setsar=1[b0]"]
+    else:
+        fc = [f"[0:v]fps=30,split=4[s1][s2][s3][s4]",
+              f"[s1]crop={bw}:{bh}:{bx}:{by},scale={W}:{H}:flags=lanczos,setsar=1,"
+              f"drawbox=x=0:y={int((cy - by) * sy) - 12}:w={int((cx + cw - bx) * sx) + 12}:h={H}:color={L.get('fill', '0xEEEEEB')}:t=fill[b0]"]
     last = 'b0'
     if zooms:
         es = []
