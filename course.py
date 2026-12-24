@@ -78,7 +78,20 @@ def drive_trash(file_id):
     requests.patch(f'https://www.googleapis.com/drive/v3/files/{file_id}', headers={'Authorization': 'Bearer ' + tok}, json={'trashed': True}, timeout=60)
 
 
+def asset(ref):
+    """a file attached to a draft (private) release of this repo: asset:<tag>/<name>"""
+    import subprocess
+    tag, name = ref[6:].split('/', 1)
+    os.makedirs(R.WORK, exist_ok=True)
+    path = os.path.join(R.WORK, name)
+    if not (os.path.exists(path) and os.path.getsize(path) > 1000):
+        subprocess.run(['gh', 'release', 'download', tag, '-R', os.environ['GITHUB_REPOSITORY'], '-p', name, '-D', R.WORK, '--clobber'], check=True)
+    return path
+
+
 def source(drive_id):
+    if drive_id.startswith('asset:'):
+        return asset(drive_id)
     try:
         return R.get_video(drive_id)
     except Exception:
@@ -555,7 +568,8 @@ def part(cfg_path, k):
     outdir = os.path.join(R.OUT, name); os.makedirs(outdir, exist_ok=True)
     st = {'part': k, 'job': job, 'stage': cfg['stage'], 'started': time.strftime('%H:%M:%S')}
     try:
-        src = source(p['drive_id'])
+        # listening stages can run on a small audio copy while the full video is still uploading
+        src = source(p['audio'] if p.get('audio') and cfg['stage'] in ('transcribe', 'audit') else p['drive_id'])
         if cfg['stage'] == 'transcribe':
             words = R.words_from_audio(R.load_wav16(src, 'a.wav'))
             json.dump(words, open(os.path.join(outdir, f'p{k}.words.json'), 'w'))
