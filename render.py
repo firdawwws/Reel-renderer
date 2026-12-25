@@ -216,8 +216,13 @@ def caption_groups(words, n, max_gap=0.5):
 
 
 # ---------- drawing ----------
+FONT_JOB = None  # a job can pick its caption font from fonts/ ("font": "figtree-latin-700-normal.woff" is the Instagram-like one)
+
+
 def font(weight, size, italic=False):
     from PIL import ImageFont
+    if FONT_JOB and not italic:
+        return ImageFont.truetype(os.path.join(ROOT, 'fonts', os.path.basename(FONT_JOB)), size)
     n = 'inter-latin-800-normal.woff' if weight >= 800 else 'inter-latin-700-normal.woff'
     if italic:
         n = 'inter-latin-800-italic.woff'
@@ -474,7 +479,8 @@ def refine_segs(segs, words, audio, sr=16000, tail=0.45, head=0.2):
 
 # ---------- render ----------
 def render(job, src, outdir):
-    global W, H
+    global W, H, FONT_JOB
+    FONT_JOB = job.get('font')
     import fx
     W, H = (1920, 1080) if job.get('landscape') else (1080, 1920)
     fx.W, fx.H = W, H
@@ -576,7 +582,7 @@ def render(job, src, outdir):
             if b - a < 0.05:
                 continue
             p = os.path.join(tmp, f'c{i:04d}.png')
-            text_png(p, g['text'], 'box' if style == 'box' else 'plain', int(cap.get('size', 52)), float(cap.get('y', 72)), cx_pct=float(cap.get('x', 50)), max_w=int(cap['maxw']) if cap.get('maxw') else None)
+            text_png(p, g['text'], style if style in ('box', 'shadow') else 'plain', int(cap.get('size', 52)), float(cap.get('y', 72)), cx_pct=float(cap.get('x', 50)), max_w=int(cap['maxw']) if cap.get('maxw') else None)
             overlays.append((p, a, b, crop_png(p))); cap_list.append({'text': g['text'], 'a': round(a, 3), 'b': round(b, 3)})
 
     # image overlays: full-frame transparent PNGs so they can slide
