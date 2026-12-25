@@ -1,0 +1,6 @@
+model gemini-3.6-flash; 0 of 5 phrases dropped
+     0: [0] When he goes back to just socks,
+     1: [2] he drops down to 3,000 views.
+     2: [5] When he goes back to the Air Forces on this video, he goes to 24,000 views.
+     3: [9] When he goes back to socks, 3,000, back to Air Force is 10k.
+     4: [13] It's such a positive correlation.

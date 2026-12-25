@@ -1,0 +1,21 @@
+{
+ "job": "still-dec21-r1list",
+ "step": "still",
+ "started": "2026-12-21T16:40:58Z",
+ "source": {
+  "duration": 65.42,
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "mb": 13.6
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg",
+  "still2.jpg",
+  "still3.jpg",
+  "still4.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-21T16:41:01Z"
+}

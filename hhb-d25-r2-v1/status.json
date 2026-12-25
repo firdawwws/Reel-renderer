@@ -1,0 +1,122 @@
+{
+ "job": "hhb-d25-r2-v1",
+ "step": "render",
+ "started": "2026-12-25T22:54:51Z",
+ "source": {
+  "duration": 71.15,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 153.7
+ },
+ "result": {
+  "raw_s": 71.15,
+  "final_s": 37.891,
+  "pieces": 16,
+  "captions": 48,
+  "broll": 0,
+  "sfx": 0,
+  "final_mb": 12.3,
+  "preview_mb": 2.0
+ },
+ "check": {
+  "silences_over_0.35s": 3,
+  "longest_silence_s": 0.59,
+  "words_matched": "125/125",
+  "caption_offset_median_s": 0.063,
+  "caption_offset_p90_s": 0.111,
+  "caption_offset_max_s": 0.1150000000000091
+ },
+ "edges": {
+  "cuts": 15,
+  "cuts_on_voice": 2,
+  "at_src": [
+   11.66,
+   64.7
+  ],
+  "thr_db": -49.9
+ },
+ "recovered": [],
+ "clamped": [
+  [
+   50,
+   "exact",
+   20.911,
+   23.015
+  ]
+ ],
+ "accent_skipped": [],
+ "segs": [
+  [
+   0.632,
+   2.42
+  ],
+  [
+   2.562,
+   3.985
+  ],
+  [
+   4.197,
+   5.761
+  ],
+  [
+   6.605,
+   7.859
+  ],
+  [
+   7.971,
+   11.658
+  ],
+  [
+   11.75,
+   13.833
+  ],
+  [
+   20.411,
+   21.82
+  ],
+  [
+   22.83,
+   25.284
+  ],
+  [
+   25.475,
+   29.663
+  ],
+  [
+   36.246,
+   38.05
+  ],
+  [
+   38.342,
+   41.793
+  ],
+  [
+   42.137,
+   44.582
+  ],
+  [
+   46.149,
+   48.417
+  ],
+  [
+   62.171,
+   64.695
+  ],
+  [
+   64.957,
+   66.584
+  ],
+  [
+   66.827,
+   70.749
+  ]
+ ],
+ "listen": {
+  "issues": 2,
+  "model": "gemini-3.8-flash",
+  "failed": false
+ },
+ "ok": true,
+ "finished": "2026-12-25T22:57:40Z"
+}

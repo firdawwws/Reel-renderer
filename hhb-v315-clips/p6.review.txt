@@ -1,0 +1,9 @@
+model gemini-3.6-flash; 2 of 8 phrases dropped
+     0: [0] him with just his socks.
+     1: [2] That was the next best thing.
+     2: [3] If I was to break all of this down,
+DROP 3: [5] it was first improve the background,   <False start replaced by the complete list in phrase 4.>
+     4: [7] or improve the lighting, then improve the background,
+     5: [9] and then finally improve the actual
+     6: [12] look of the entire outfit.
+DROP 7: [13] When he goes back to It just sucks.   <Abandoned sentence fragment and trail-off.>

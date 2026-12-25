@@ -1,0 +1,4 @@
+model gemini-3.8-flash; 0 of 3 phrases dropped
+     0: [0] These are perfect. These ones obviously the black colour here but they also come in like a grey slash charcoal colour.
+     1: [6] Let's take a look at the back.
+     2: [7] There's no pockets at the back, it's just simple.

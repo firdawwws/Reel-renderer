@@ -1,0 +1,150 @@
+{
+ "stage": "transcribe",
+ "parts": [
+  {
+   "part": 1,
+   "job": "1",
+   "stage": "transcribe",
+   "started": "18:53:08",
+   "words": 18,
+   "phrases": 2,
+   "dropped": 1,
+   "model": "gemini-3.8-flash",
+   "ok": true,
+   "finished": "18:54:16"
+  },
+  {
+   "part": 2,
+   "job": "2",
+   "stage": "transcribe",
+   "started": "18:53:00",
+   "words": 10,
+   "phrases": 2,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:16"
+  },
+  {
+   "part": 3,
+   "job": "3",
+   "stage": "transcribe",
+   "started": "18:53:20",
+   "words": 19,
+   "phrases": 2,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:41"
+  },
+  {
+   "part": 4,
+   "job": "4",
+   "stage": "transcribe",
+   "started": "18:52:11",
+   "words": 10,
+   "phrases": 2,
+   "dropped": 1,
+   "model": "gemini-3.7-flash",
+   "ok": true,
+   "finished": "18:54:45"
+  },
+  {
+   "part": 5,
+   "job": "5",
+   "stage": "transcribe",
+   "started": "18:53:17",
+   "words": 15,
+   "phrases": 1,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:39"
+  },
+  {
+   "part": 6,
+   "job": "6",
+   "stage": "transcribe",
+   "started": "18:53:09",
+   "words": 11,
+   "phrases": 3,
+   "dropped": 1,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:39"
+  },
+  {
+   "part": 7,
+   "job": "7",
+   "stage": "transcribe",
+   "started": "18:53:28",
+   "words": 23,
+   "phrases": 2,
+   "dropped": 1,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:49"
+  },
+  {
+   "part": 8,
+   "job": "8",
+   "stage": "transcribe",
+   "started": "18:52:40",
+   "words": 11,
+   "phrases": 1,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:32"
+  },
+  {
+   "part": 9,
+   "job": "9",
+   "stage": "transcribe",
+   "started": "18:52:59",
+   "words": 13,
+   "phrases": 1,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:25"
+  },
+  {
+   "part": 10,
+   "job": "10",
+   "stage": "transcribe",
+   "started": "18:52:29",
+   "words": 12,
+   "phrases": 1,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:55:49"
+  },
+  {
+   "part": 11,
+   "job": "11",
+   "stage": "transcribe",
+   "started": "18:54:29",
+   "words": 23,
+   "phrases": 2,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:58:17"
+  },
+  {
+   "part": 12,
+   "job": "12",
+   "stage": "transcribe",
+   "started": "18:52:29",
+   "words": 17,
+   "phrases": 2,
+   "dropped": 0,
+   "model": "gemini-3.6-flash",
+   "ok": true,
+   "finished": "18:56:30"
+  }
+ ],
+ "ok": true
+}

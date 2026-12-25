@@ -1,0 +1,4 @@
+model gemini-3.6-flash; 0 of 3 phrases dropped
+     0: [1] So if I'm to scroll to his most popular ones which he has pinned,
+     1: [4] we'll see this video
+     2: [7] first and then we'll break it down.

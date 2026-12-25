@@ -1,0 +1,26 @@
+{
+ "job": "v315-still",
+ "step": "still",
+ "started": "2026-12-24T19:23:48Z",
+ "source": {
+  "duration": 898.02,
+  "codec": "h264",
+  "w": 1920,
+  "h": 1080,
+  "mb": 248.3
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg",
+  "still2.jpg",
+  "still3.jpg",
+  "still4.jpg",
+  "still5.jpg",
+  "still6.jpg",
+  "still7.jpg",
+  "still8.jpg",
+  "still9.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-24T19:23:53Z"
+}

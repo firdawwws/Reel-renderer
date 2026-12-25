@@ -1,0 +1,18 @@
+{
+ "job": "v315-cand",
+ "step": "still",
+ "started": "2026-12-24T17:00:26Z",
+ "source": {
+  "duration": 2045.22,
+  "codec": "h264",
+  "w": 1920,
+  "h": 1080,
+  "mb": 995.3
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg"
+ ],
+ "ok": true,
+ "finished": "2026-12-24T17:00:41Z"
+}

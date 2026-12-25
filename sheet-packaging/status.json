@@ -1,0 +1,15 @@
+{
+ "job": "sheet-packaging",
+ "step": "sheetcsv",
+ "started": "2026-12-24T16:09:06Z",
+ "sheets": {
+  "Entrepreneurship": 200,
+  "E-commerce": 200,
+  "Personal Finance": 200,
+  "Digital Products": 200,
+  "Spirituality": 200,
+  "Updates": 200
+ },
+ "ok": true,
+ "finished": "2026-12-24T16:09:09Z"
+}

@@ -1,0 +1,344 @@
+final 909.4s; 15 issues; 40 kept stretches with no transcript
+
+[[0.0, 0.5] out | src [0.33, 0.83]] jump: cut "alaykum" keep "" (The greeting 'Assalamu alaykum' is clipped at the start, with 'Assalamu' chopped off.)
+
+[[104.3, 104.9] out | src [112.97, 113.57]] restart: cut "Num-" keep "TikTok Shop, in short, is basically a marketplace" (He starts to say 'Number [one]' before cutting himself off to explain what TikTok Shop is first.)
+
+[[253.2, 257.4] out | src [265.07, 269.71]] repeat: cut "You need to at least be able to take inspiration from the content that is doing well." keep "Essentially the way that TikTok Shop works is you take inspiration from content that is already doing well." (He states the exact same point twice back-to-back; the first take is redundant and should be cut to leave the fuller explanation.)
+
+[[250.8, 251.5] out | src [262.67, 263.37]] restart: cut "can—" keep "he basically doesn't have to work" (He cuts off starting to say 'can' before restarting the thought with 'he basically doesn't have to work'.)
+
+[[340.2, 341.0] out | src [354.27, 355.07]] slip: cut "at" keep "as it could possibly look" (He stumbles on the phrasing, saying 'as good at as it could' instead of 'as good as it could'.)
+
+[[530.0, 531.0] out | src [551.32, 552.32]] unfinished: cut "I told" keep "" (The sentence cuts off abruptly at the very end of the clip ('I told').)
+
+[[579.3, 580.2] out | src [600.95, 601.85]] unfinished: cut "For all my Mus-" keep "None" (The embedded TikTok clip is cut off mid-word ("Mus-") right before the host jumps back in.)
+
+[[628.3, 629.3] out | src [650.54, 651.54]] repeat: cut "Air Force change" keep "in his first video with the Air Force change, he is making" (The phrase 'Air Force change' is repeated consecutively due to an uncleaned cut.)
+
+[[659.4, 660.1] out | src [681.64, 682.34]] restart: cut "actu-" keep "look of the entire outfit" (Stumbled/aborted word 'actu-' before correcting to 'look of the entire outfit'.)
+
+[[671.9, 672.8] out | src [694.56, 695.46]] restart: cut "Back to Air For-" keep "Back to Air Forces 10k" (False start on 'Back to Air For-' before restarting the phrase cleanly.)
+
+[[685.8, 687.0] out | src [708.73, 709.93]] jump: cut "Essential for" keep "We'll see this video first" (Audio snippet 'Essential for' from the upcoming sample video cuts in abruptly before the narrator speaks.)
+
+[[717.4, 718.5] out | src [740.33, 741.43]] jump: cut "Essential" keep "One of the best things about this video" (A stray syllable/word 'Essential' from the played clip plays right before the narrator cuts in.)
+
+[[722.9, 723.9] out | src [746.55, 747.55]] restart: cut "he's targeting the most" keep "he's never doing a video where he's not targeting who he's speaking to" (Narrator starts saying 'he's targeting the most...' then restarts his sentence with 'he's never doing a video...')
+
+[[734.8, 736.0] out | src [758.45, 759.65]] jump: cut "moving around a lot" keep "You can move around a lot and pray in these" (An accidental snippet from the played TikTok audio ('moving around a lot') bleeds in over the cut right before the narrator speaks.)
+
+[[830.4, 831.0] out | src [856.11, 856.71]] unfinished: cut "By the gra-" keep "" (He starts saying 'By the grace of Allah' but gets cut off mid-word at the edit cut.)
+
+
+==== transcripts ====
+
+--- 0.0s (gemini-3.8-flash) ---
+[0] alaykum wa rahmatullahi wa barakatuh.
+[2] In today's video, I'm basically going to be showing you
+[5] how one of my students, by the grace of Allah completely,
+[8] made about £315 in a single day
+[11] from only his phone using TikTok.
+[13] Later that month, barakallahu feek,
+[15] he made about 2.5k literally alongside his normal life,
+[18] just posting normal content without showing his face.
+[21] So the proof is here, Allahumma baarik, in a single day,
+[24] on the 24th of June, he made about £315 in commission.
+[28] This is his take-home money. He takes all of this money home, basically.
+[31] It's pure profit. And then in that week, in 6 days,
+[34] from the 22nd of June to the 28th of June,
+[36] in a single week, Allahumma baarik,
+[38] he made about 1.8k. This is in a single week of work,
+[42] just posting videos on TikTok and living his life as normal.
+[45] Still going to school, completing exams, whatnot.
+[47] And then Allahumma baarik, in that month of June,
+[49] he made 2.5k to top it out.
+[51] So I'm going to show you how to actually make content
+[54] without selling your dignity at all, without doing haram things
+[57] and embarrassing yourself on camera just for a few views,
+[1:00] and actually selling products that can help the Ummah
+[1:02] and solve the problems of people in the Ummah.
+[1:04] Num- TikTok Shop, in short,
+[1:06] is basically a marketplace on TikTok where you sell other people's products.
+[1:10] Basically you make advertisements for them, and then whoever buys that product
+[1:13] through your video, you get paid a percentage of that.
+[1:16] So number one: you are not buying a bunch of products
+[1:19] and a warehouse or whatnot.
+
+--- 75.0s (gemini-3.8-flash) ---
+[0:00] ...ntage of that. So number one:
+[0:02] You are not buying a bunch of products and a warehouse or whatnot,
+[0:06] you are literally just making videos for other products on TikTok.
+[0:10] First of all, you need a winning product.
+[0:13] So, what is a winning product? How do I determine a winning product?
+[0:17] The number one fundamental criteria, there's about four.
+[0:20] It must solve a problem. If it doesn't solve a problem,
+[0:24] there is no reason for anybody to buy it.
+[0:26] Number two is that it provides an easy alternative.
+[0:29] It shouldn't take 30 minutes to set up, be really complicated, and need like a manual, whatnot.
+[0:33] It should be as simple as sticking it on a table or doing something
+[0:37] that solves a problem really easily.
+[0:39] And number three, it needs to have something called a unique selling point.
+[0:42] What differentiates it from other types of products on the market?
+[0:45] Why should I buy it on TikTok when I can just go to TK Maxx
+[0:48] or get it off of Amazon?
+[0:50] And something additional right here, if it has a bonus feature.
+[0:53] What I mean by that is if it's aesthetic, or if there's lights on it,
+[0:57] or if it just looks really nice and cool.
+[0:59] If it's got something that doesn't necessarily solve a problem,
+[1:01] but it's like, "Oh wow, that's a cool feature that I'd like."
+[1:04] Now, moving on to the actual product pricing itself.
+[1:07] The product on TikTok shouldn't be super-duper expensive,
+[1:11] £200, £250.
+[1:13] Yes, we earn on commission, but
+[1:16] there is something that we're looking for called an impulse buy zone.
+[1:19] People need to not think about how much...
+
+--- 150.0s (gemini-3.8-flash) ---
+[0:00] But there's something that we're looking for called an impulse buy zone.
+[0:04] People need to not think about how much they're spending in order for them to buy.
+[0:08] Nobody goes on TikTok as a marketplace to go and purchase products.
+[0:12] They go on TikTok to doom scroll and just enjoy themselves.
+[0:15] And when they see something they actually like, they're not going to be interested
+[0:18] in buying something that's £150. So the base price,
+[0:21] the perfect, most ideal price should be about 8 to 12 quid.
+[0:25] And then including the shipping costs, cuz obviously you need to cover shipping costs,
+[0:29] should be about 15 quid in total. And the way I was explaining before,
+[0:33] you need to at least get £1 to £2 from each sale you make.
+[0:38] So whoever goes onto your video and then they click on that product link
+[0:41] and they buy that product, you need to at least get a pound from that.
+[0:44] It's not worth it if you're getting 30p, 60p from that. If your video goes viral
+[0:49] and you get 1,000, 2,000 views, you're not even making £1,000, which is insane.
+[0:53] Like it's just totally not worth it. And the product itself needs to be going viral
+[0:57] at least in the last week. It needs to have some sort of traction,
+[0:59] otherwise the product doesn't work. And promotion feasibility:
+[1:03] You need to at least be able to take inspiration from the content that is doing well.
+[1:07] Essentially the way that TikTok Shop works is you take inspiration from content that is already doing well.
+[1:12] You need at least two to three videos that you can replicate.
+[1:15] If it's a pet product, and you don't have any pets, how the hell are you going to do this?
+[1:19] Or if it's a car product, but you don't have a car...
+
+--- 225.0s (gemini-3.8-flash) ---
+[0:00] If it's a pet product and you don't have any pets, how the hell are you going to do this?
+[0:03] Or if it's a car product, but you don't have a car, you're not going to be able to make the video,
+[0:07] no matter how viral the other videos are going. So you need to
+[0:11] be able to copy the already viral content.
+[0:14] Now that we've got the product viability out the way, this is what determines a good product,
+[0:19] let me show you how my student, Allahumma barik, went from making about 50 pound a month
+[0:24] to making significant numbers that can—
+[0:26] he basically doesn't have to work if he is making this every month.
+[0:29] So this is his channel. I've scrolled down quite a lot
+[0:32] to when he started making this type of content. Essentially,
+[0:35] he was still exploring what type of content he wanted to make.
+[0:38] And if we go through here, he is not getting that many views, right? He's selling
+[0:43] like power adapters for the phone, he's selling AirPods, he's selling perfumes, he's selling
+[0:48] Crealite gummies, which is like creatine, but in gummy form.
+[0:52] And then what was the easiest for him was to actually make clothing content.
+[0:55] It just seemed the most normal for him, and it was really easy,
+[0:58] because he doesn't have to speak to make the content, he doesn't have to
+[1:01] plan out the videos. All he does, he basically shows the clothes
+[1:05] as good as they can possibly look on him.
+[1:07] That's what you're doing with clothing content, you're selling confidence. People, the reason they buy clothes
+[1:12] is because they want to feel confident, they want to look good.
+[1:14] So if we start looking through these, he's clearly
+[1:17] showing the benefits of wearing clothes that cover the 'awrah. This is the
+
+--- 300.0s (gemini-3.8-flash) ---
+[0:00] through these, he's clearly showing the benefits
+[0:03] of wearing clothes that cover the awrah. This is the problem
+[0:06] he wanted to solve for Muslims. And what is the problem
+[0:09] that these shorts solve? They solve the problem
+[0:11] of covering your awrah, but you still want to look good.
+[0:14] This video, Allahumma barik, did quite well, but there was still
+[0:17] a lot more improvements you could have made.
+[0:19] In this video he's not even speaking at all,
+[0:21] which is not the best, because in videos like this,
+[0:24] you want to at least be explaining the benefits of this product,
+[0:27] how cheap it is, what size he is,
+[0:29] what the quality feels like, and whatnot. But let's keep moving on.
+[0:33] When I would review his content, I would see what he's doing,
+[0:37] but I could see that the outfit wasn't looking
+[0:40] as good at as it could possibly look.
+[0:42] The main thing that you want to look for in clothing content is,
+[0:46] you need good lighting. Number one is good lighting.
+[0:49] If the lighting is poor, if there's shadows and whatnot,
+[0:51] it is not a good video, it doesn't look clean.
+[0:54] Number two, framing. It has to be in the center of this frame.
+[0:58] The number one thing, especially have an iPhone,
+[1:01] is use the grid feature. This is so good and so elite
+[1:04] for making sure your product is in the center of this grid.
+[1:07] This is so important for TikTok, because content
+[1:10] only does well if it looks good. The background.
+[1:13] There shouldn't be a messy background or something crazy.
+[1:15] It can be a normal living room and whatnot,
+[1:17] but it should be normal and clean and, again, good lighting
+
+--- 375.0s (gemini-3.8-flash) ---
+[0s] crazy. It can be a normal living room and whatnot,
+[2s] but it should be normal and clean, and, again,
+[5s] good lighting, good framing, and good background.
+[8s] There shouldn't be a bunch of mess and a bunch of boxes and whatnot,
+[11s] now that doesn't look good. And the final one,
+[13s] which I will leave for last, is authenticity.
+[15s] When you're selling a product, people can tell if you're enthusiastic about it or not.
+[19s] We'll see that later in the videos, insha'Allah.
+[21s] But let's say we keep going on. The main point he was trying to improve here
+[25s] was lighting, right? So he was finding different locations
+[29s] and trying to find somewhere where the natural light can come through,
+[32s] which looks good, but still nothing, right?
+[34s] Still no crazy videos that went super-duper viral.
+[37s] So what's the problem, right? We need to keep diagnosing and understanding what's going on.
+[41s] And the thing is with TikTok, all it is is test.
+[43s] Not every video will go viral. You can do everything the right way,
+[46s] and you can spend a few hours on making a video,
+[48s] and it doesn't mean it will go viral. You need to test what keeps people watching,
+[52s] what keeps people intrigued, and what converts them to actually buy the product.
+[56s] So if we keep going on, he started doing clothing content outside,
+[1:00] mainly for the lighting, but the problem here was still the background.
+[1:03] It still doesn't look as good. And again in these videos he's not really explaining anything.
+[1:07] So the advice I gave him now: okay, keep doing videos outside,
+[1:10] improve the background, make the background look good,
+[1:13] get rid of that bricky background and whatnot.
+[1:16] So he started doing it, Allahumma barik, in his garden,
+[1:18] and here we see one of the first results, Allah...
+
+--- 450.0s (gemini-3.8-flash) ---
+[0] background and what not. So he started doing it Allahumma baarik in his garden and here we see one of the first results
+[5] Allahumma baarik 193,000 views. The number one improvement for this video
+[10] which went well is the background. It just looks so much cleaner. Product is in frame
+[15] and again he's targeting the audience. Awrah approved three quarter shorts.
+[20] Again, providing that unique selling point, like it solves a problem.
+[25] And if you look at the comments, people are saying, look, okay, that price is a bit convincing, meaning it's at a good price point.
+[30] And in the video he shows a lot of different features, him bending his legs to show that it doesn't lift past the knee,
+[36] showing the different pockets, showing the quality, and again, seasonality. He's showing it off at the right season,
+[42] when the time is hot and people want nice clothing. So he finally got his big break Allahumma baarik.
+[47] Now what does he do? He has to double down. If you actually see something that does well,
+[52] if it works, you have to keep pushing it. If it works, double down, if it doesn't work,
+[56] you move on and find another product. You need to stay quick, if a product doesn't work you're going to get demotivated.
+[62] And again, look, he's taking advantage of seasonal changes, he's solving a problem for Muslims. Muslims want to look good and wear shorts,
+[68] but they don't want to compromise their deen and show off their awrah, so that solves a big problem that some people have.
+[73] And again here, he kept posting fans and what not, solving problems for the heat, but the big break
+[79] was in these shorts. I told
+
+--- 525.0s (gemini-3.8-flash) ---
+[0] fans and what not, solving problems for the heat. But the big break
+[3] was in these shorts. I told him to keep doubling down on these shorts,
+[8] and gave him another legendary piece of advice, by the grace of Allah.
+[12] So instead of him making just content where he was not speaking,
+[15] his next break was to actually start explaining what these shorts do,
+[20] how they solve problems, how cheap they are, what size he's wearing and what not,
+[25] making the video more dynamic, not just a video of him just showing them off.
+[28] We're going to play this in full, Insha'Allah.
+[30] Finally found shorts that you can actually pray in. These are the three-quarter
+[34] length shorts, they've got zip pockets on the side, cargo pockets,
+[38] and then you can also cuff them up cuz they've got this little string here.
+[41] This is what it looks like cuffed up, and it's actually got drawstrings as well,
+[44] so there's no need for a belt. Let me just show you what the back looks like.
+[47] There's no pockets on the back or anything. But yeah, I'm 5'9", wearing a medium,
+[51] so if you want to make sure your 'awrah is covered this summer, I'll link it below.
+[54] For all my Mus-
+[55] And that's how simple it is. That's literally how simple it is.
+[58] Instead of him doing the hook standing up, he's done the hook kneeling on the floor,
+[63] immediately targeting the 'awrah, showing that it solves a problem immediately.
+[67] He doesn't wait till later, so people are now interested. "Oh wow, this solves a problem
+[71] I've been thinking of." Look at what this guy said here: "Oh my God, what else do I need in life?"
+[75] But again, on this video, there's still improvements that can be made, right?
+[79] He's wearing white shoes with black
+
+--- 600.0s (gemini-3.8-flash) ---
+[0] But again, on this video, there's still improvements that can be made, right?
+[4] He's wearing white shoes with black shorts and a black top.
+[7] He can clearly improve his actual outfit.
+[10] So now, what was my next piece of advice?
+[12] Get some nice white Air Forces. Air Forces make everything look good.
+[16] Instead of him just making the shorts look good, he needs the entire outfit to look good, right?
+[20] Again, when you're selling clothing, you're selling confidence.
+[23] And later on he actually takes on this advice.
+[25] And Allahumma Barik, in his first video with the Air Force change,
+[28] Air Force change he is making 77,000 views Allahumma Barik.
+[32] Why? Because the Air Forces make the outfit look so much cleaner and better.
+[37] A nice contrast between the white Air Forces and black trousers.
+[40] But if I go through every single one of these videos, we're going to be here forever.
+[43] In the literal next video, about 300,000 views.
+[46] Look at how much nicer this looks compared to him with just his socks.
+[50] That was the next best thing. If I was to break all of this down,
+[53] it was first improve the background, or improve the lighting,
+[56] then improve the background, and then finally improve the
+[59] actu-
+[60] look of the entire outfit.
+[62] When he goes back to just socks, he drops down to 3,000 views.
+[66] When he goes back to the Air Forces on this video, he goes to 24,000 views.
+[70] When he goes back to socks 3,000.
+[72] Back to Air For-
+[73] Back to Air Forces 10k.
+[74] It's such a positive correlation with the
+[77] how good the entire outfit looks,
+[79] compared to how good
+
+--- 675.0s (gemini-3.8-flash) ---
+[0] positive correlation with it how good the entire outfit looks compared to how good
+[5] just the shorts look. So if I'm to scroll to his most popular ones which he has pinned,
+[11] Essential for We'll see this video first and then we'll break it down.
+[15] for my Muslim brothers. These shorts that go just below your knee. These are obviously three-quarter length.
+[20] We've added some zip pockets over here on both sides, and then the cargo pockets as well. The material is also super stretchy,
+[27] so if you're moving around a lot, these are perfect. These ones obviously the black colourway, but they also come in like a grey / charcoal
+[34] colour. Let's take a look at the back. There's no pockets at the back, it's just simple, standard stuff. I'm in a medium
+[39] and I'm 5'9, so check it out guys. I'll leave a link down below. Essential One of the best things about this video
+[45] is the natural lighting coming from the window. And again, he's targeting the most he's never doing a video where he's not targeting who he's speaking to,
+[52] who he's selling to. Essential for Muslim brothers. Again,
+[55] later on showing the problem solving where he bends his knee and shows that
+[60] moving around a lot You can move around a lot and pray in these, and it won't reveal your awrah. That is the problem it's solving.
+[65] That's why it's such a good selling point. And long story short, that's how he literally received his break by the grace of Allah.
+[72] He went from testing products, seeing what works, found something that works and doubled down on it.
+[77] When he didn't know what to do, I gave him advice on what to improve,
+
+
+--- 750.0s (gemini-3.8-flash) ---
+[0] found something that works and doubled down on it. When he didn't know what to do,
+[3] I gave him advice on what to improve, with the background, the lighting,
+[7] the type of video where he's actually speaking and selling the product,
+[11] and how to improve how nice the product looks by improving other parts of the outfit,
+[16] like wearing Air Forces or wearing something else that looks better.
+[19] That is all he had to do for this clothing content.
+[22] Again, use your own advantages. You need to be able
+[25] to use your own unfair advantages. Like me, for example, I have a long but thin beard.
+[30] I could, by the grace of Allah, find a lot of solutions for people who are the same as me.
+[35] Why? Because I face that same problem. He was targeting people that experience
+[39] the same problem as him, right? Not having nice shorts that cover your awrah, especially in the summer.
+[44] Again, focus heavily on insecurities. Some of the best products on TikTok
+[48] are teeth whitening products, are beauty products. People want to look good
+[52] and feel good, and you're buying confidence. That's why if you sell products
+[56] that give people confidence, you have a high likelihood of going viral, by the grace of Allah.
+[61] And that's how this guy broke from not making much money to making a good amount of money,
+[65] by the grace of Allah. Making small changes, small tweaks,
+[68] testing different angles and different products, and doubling down on what works.
+[72] And again, not selling his dignity, he's trying his best to avoid haram,
+[76] and basically not even spending one to two hours a day on this.
+[80] By the gra-
+
+--- 825.0s (gemini-3.8-flash) ---
+[0] his best to avoid haram, and basically not even spending
+[4] one to two hours a day on this. By the grace of Allah, I support
+[8] Muslims on how to do this, without selling their dignity and doing other haram stuff,
+[12] and actually making good money to where either they can leave their job
+[16] or just make a good amount alongside their job. And you're probably in the same situation
+[20] as him. You're looking for a side hustle that makes money, but doesn't take time
+[24] and you don't want to compromise on your deen. Remember, my student started
+[28] from nothing, and through small tweaks and slight improvements and what not,
+[32] Allahumma barik, he's now where he is. There is no easier
+[36] side hustle than TikTok Shop. You don't have to buy stock,
+[40] you don't have to manage a business and do what not. All you do is create simple little silly videos
+[44] without even having to show your face and you make good money, by the grace of Allah.
+[48] And not only that, but you can actually sell Islamic products on here too,
+[52] by the grace of Allah. So I've shown you how you can do this yourself from scratch,
+[56] but if you want to get accelerated and skip all of the hard stuff
+[60] and not have to guess and find products that don't work and not know what you're doing
+[64] and be lost, I actually support Muslims on a personal level,
+[68] where I go through your content, I give you winning products, I break down
+[72] what's working and what's not, I give you practical steps, not just theory,
+[76] I tell you what to do exactly and how to do it and when to do it, by the grace of Allah.
+[80] If you want to get in touch with me, I'll leave a link in the comment section or in the description, just click on that link, fill out that form, and by the grace of Allah, I can support you on your j-
+
+--- 900.0s (gemini-3.8-flash) ---
+[0] in the comments section or in the description, just click on that link, fill out that form, and by the grace of Allah,
+[5] I can support you on your journey. Assalamu alaikum wa rahmatullahi wa barakatuh.

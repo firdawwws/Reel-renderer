@@ -1,0 +1,5 @@
+model gemini-3.8-flash; 0 of 4 phrases dropped
+     0: [0] a month
+     1: [1] to making
+     2: [3] significant numbers that he basically doesn't have to work if he is making this every month.
+     3: [7] So this is his channel.

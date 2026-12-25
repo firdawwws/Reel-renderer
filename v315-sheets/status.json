@@ -1,0 +1,22 @@
+{
+ "job": "v315-sheets",
+ "step": "sheets",
+ "started": "2026-12-24T19:23:44Z",
+ "source": {
+  "duration": 898.02,
+  "codec": "h264",
+  "w": 1920,
+  "h": 1080,
+  "mb": 248.3
+ },
+ "sheets": [
+  "sheet00.jpg",
+  "sheet01.jpg",
+  "sheet02.jpg",
+  "sheet03.jpg",
+  "sheet04.jpg"
+ ],
+ "duration": 898.021333,
+ "ok": true,
+ "finished": "2026-12-24T19:24:27Z"
+}

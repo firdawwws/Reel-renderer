@@ -1,0 +1,18 @@
+{
+ "job": "hhb-d25-s2",
+ "step": "sheets",
+ "started": "2026-12-25T21:52:35Z",
+ "source": {
+  "duration": 71.15,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 153.7
+ },
+ "sheets": [
+  "sheet00.jpg"
+ ],
+ "duration": 71.151667,
+ "ok": true,
+ "finished": "2026-12-25T21:52:56Z"
+}

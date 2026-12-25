@@ -1,0 +1,9 @@
+{
+ "job": "v315-src",
+ "step": "todrive",
+ "started": "2026-12-24T17:01:08Z",
+ "ok": false,
+ "error": "CalledProcessError: Command '['yt-dlp', '-q', '--no-playlist', '-f', 'bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/tmp/reel/url-7886d708d0.mp4', 'https://www.youtube.com/watch?v=e8w3cTIZEmc']' returned non-zero exit status 1.",
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Reel-renderer/Reel-renderer/render.py\", line 923, in main\n    src = os.path.join(ROOT, job['file']) if job.get('file') else get_url(job['url']) if job.get('url') else join_videos(job['drive_ids']) if job.get('drive_ids') else get_video(job['drive_id'])\n                                                                  ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Reel-renderer/Reel-renderer/render.py\", line 54, in get_url\n    sh(['yt-dlp', '-q', '--no-playlist', '-f', 'bv*+ba/b', '--merge-output-format', 'mp4', '-o', path, url])\n  File \"/home/runner/work/Reel-renderer/Reel-renderer/render.py\", line 21, in sh\n    subprocess.run(cmd, check=True)\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['yt-dlp', '-q', '--no-playlist', '-f', 'bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/tmp/reel/url-7886d708d0.mp4', 'https://www.youtube.com/watch?v=e8w3cTIZEmc']' returned non-zero exit status 1.\n",
+ "finished": "2026-12-24T17:01:09Z"
+}
