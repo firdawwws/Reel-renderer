@@ -571,6 +571,8 @@ def render(job, src, outdir):
         acc_idx = {int(i) for ac in (job.get('accent') or []) if ac['text'] not in ACC_SKIPPED for i in (ac.get('ws') or [ac['w']])}
         G = caption_groups([dict(w, t='') if i in acc_idx else w for i, w in enumerate(words)], int(cap.get('n', 3)))  # accent words aren't captioned twice
         for i, g in enumerate(G):
+            if any(x <= g['s'] < y for x, y in cap.get('hide') or []):  # source seconds without captions (a list is on screen instead)
+                continue
             a = src_to_out(g['s'], segs)
             nxt = src_to_out(G[i + 1]['s'], segs) if i + 1 < len(G) else out_dur
             b = min(nxt, src_to_out(g['e'], segs) + 0.25)
@@ -647,7 +649,7 @@ def render(job, src, outdir):
     fc.append(f"{cat}concat=n={len(segs)}:v=1:a={1 if has_audio else 0}[vc]" + ('[aout]' if has_audio else ''))
     last, base = 'vc', len(segs)
     if job.get('grade'):  # e.g. dark night footage: eq=brightness=0.05:gamma=1.25
-        fc.append(f"[vc]{job['grade']}[vg]"); last = 'vg'
+        fc.append(f"[vc]{job['grade']},setsar=1[vg]"); last = 'vg'
     for k, bw in enumerate(job.get('bw') or []):  # black-and-white moments (output time from words)
         ba = src_to_out(words[int(bw['w'])]['s'], segs) - 0.05
         bb = src_to_out(words[int(bw['we'])]['e'], segs) + float(bw.get('hold', 0.2))
@@ -672,7 +674,7 @@ def render(job, src, outdir):
     for k, (p, a, b, (ox, oy)) in enumerate(overlays):
         fc.append(f"[{last}][{base + k}:v]overlay={ox}:{oy}:enable='between(t,{a:.3f},{b:.3f})'[o{k}]")
         last = f'o{k}'
-    fc.append(f'[{last}]split=2[vf][vp0]')
+    fc.append(f'[{last}]setsar=1,split=2[vf][vp0]')
     fc.append(f'[vp0]scale={W // 2}:{H // 2}[vp]')
     if has_audio:
         sbase = len(segs) + len(imgs) + len(overlays) + len(brolls)
@@ -739,6 +741,9 @@ def listen(final, outdir, words, segs):
 
 def check(final, words, segs, verify=True):
     """Measure the result: leftover silences, and how far captions sit from the spoken words."""
+    shape = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,sample_aspect_ratio', '-of', 'csv=p=0', final], capture_output=True, text=True).stdout.strip()
+    if shape.rstrip(',') not in (f'{W},{H},1:1', f'{W},{H},N/A'):  # a wrong pixel shape plays stretched (26 Dec 2026)
+        raise RuntimeError(f'stretched video: {shape}')
     r = subprocess.run(['ffmpeg', '-v', 'info', '-i', final, '-af', 'silencedetect=noise=-35dB:d=0.35', '-f', 'null', '-'], capture_output=True, text=True)
     sil = [float(x) for x in re.findall(r'silence_duration: ([\d.]+)', r.stderr)]
     if not verify:  # quick check only: re-transcribing the result takes minutes
