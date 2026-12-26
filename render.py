@@ -478,6 +478,17 @@ def refine_segs(segs, words, audio, sr=16000, tail=0.45, head=0.2):
 
 
 # ---------- render ----------
+def lift_filter(kf, s0, i, T=260):
+    """moves the picture down by a changing amount (source seconds -> px) and fills the top by stretching the wall, so the head stays under the title"""
+    k = [(float(t) - s0, float(v)) for t, v in kf]
+    ex = f'{k[-1][1]:.1f}'
+    for (ta, va), (tb, vb) in reversed(list(zip(k, k[1:]))):
+        ex = f'if(lt(t,{tb:.3f}),{va:.1f}+({vb - va:.1f})*(t-({ta:.3f}))/{max(tb - ta, 0.01):.3f},{ex})'
+    ex = f'if(lt(t,{k[0][0]:.3f}),{k[0][1]:.1f},{ex})'
+    return [f'[p{i}]split=2[la{i}][lb{i}]', f'[la{i}]crop={W}:160:0:0,scale={W}:{160 + T},setsar=1[lc{i}]', f'[lb{i}]crop={W}:{H - 160}:0:160,setsar=1[ld{i}]',
+            f"[lc{i}][ld{i}]vstack=2,crop={W}:{H}:0:'{T}-({ex})',setsar=1[v{i}]"]
+
+
 def render(job, src, outdir):
     global W, H, FONT_JOB
     FONT_JOB = job.get('font')
@@ -584,7 +595,8 @@ def render(job, src, outdir):
             if b - a < 0.05:
                 continue
             p = os.path.join(tmp, f'c{i:04d}.png')
-            text_png(p, g['text'], style if style in ('box', 'shadow') else 'plain', int(cap.get('size', 52)), float(cap.get('y', 72)), cx_pct=float(cap.get('x', 50)), max_w=int(cap['maxw']) if cap.get('maxw') else None)
+            cy = next((float(yy) for ya, yb, yy in cap.get('yat') or [] if ya <= g['s'] < yb), float(cap.get('y', 72)))  # caption height for some source seconds
+            text_png(p, g['text'], style if style in ('box', 'shadow') else 'plain', int(cap.get('size', 52)), cy, cx_pct=float(cap.get('x', 50)), max_w=int(cap['maxw']) if cap.get('maxw') else None)
             overlays.append((p, a, b, crop_png(p))); cap_list.append({'text': g['text'], 'a': round(a, 3), 'b': round(b, 3)})
 
     # image overlays: full-frame transparent PNGs so they can slide
@@ -640,7 +652,9 @@ def render(job, src, outdir):
     fc, cat = [], ''
     for i, (s, e) in enumerate(segs):
         d = e - s
-        fc.append(f"[{i}:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}," + reframe + fx.zoom_filter(zooms[i], d, W, H) + f"setsar=1,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{i}]")
+        fc.append(f"[{i}:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}," + reframe + fx.zoom_filter(zooms[i], d, W, H) + f"setsar=1,trim=duration={d:.4f},setpts=PTS-STARTPTS[{'p' if job.get('lift') else 'v'}{i}]")
+        if job.get('lift'):
+            fc += lift_filter(job['lift'], s, i)
         if has_audio:
             fc.append(f"[{i}:a]aresample=48000,atrim=duration={d:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={max(0, d - 0.012):.4f}:d=0.012[a{i}]")
             cat += f'[v{i}][a{i}]'
