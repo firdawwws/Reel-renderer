@@ -930,7 +930,7 @@ def main(job_path):
             tok, _ = drive_token('Unsorted'); h = {'Authorization': 'Bearer ' + tok}; done = []
             for fid in job['ids']:
                 cur = requests.get(f'https://www.googleapis.com/drive/v3/files/{fid}?fields=parents&supportsAllDrives=true', headers=h, timeout=60).json()
-                r = requests.patch(f"https://www.googleapis.com/drive/v3/files/{fid}?addParents={job['to']}&removeParents={','.join(cur.get('parents', []))}&supportsAllDrives=true", headers=h, timeout=60)
+                r = requests.patch(f"https://www.googleapis.com/drive/v3/files/{fid}?addParents={job['to']}&removeParents={','.join(cur.get('parents', []))}&supportsAllDrives=true", headers=h, timeout=60, json={'name': job['names'][fid]} if fid in (job.get('names') or {}) else None)
                 done.append({'id': fid, 'status': r.status_code})
             status['moved'] = done; status['ok'] = all(d['status'] == 200 for d in done)
             raise StopIteration
