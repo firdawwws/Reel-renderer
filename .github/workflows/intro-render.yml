@@ -1,0 +1,64 @@
+name: intro-render
+on:
+  push:
+    branches: [hhb-intro]
+    paths: ['run.json']
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs: { m: '${{ steps.a.outputs.m }}', join: '${{ steps.a.outputs.join }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: |
+          echo "m=$(jq -c .cmds run.json)" >> $GITHUB_OUTPUT
+          echo "join=$(jq -r '.join // ""' run.json)" >> $GITHUB_OUTPUT
+  work:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { cmd: '${{ fromJSON(needs.setup.outputs.m) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: /tmp/src, key: rank-src-v1 }
+      - uses: actions/cache/restore@v4
+        with: { path: /tmp/fr, key: rank-fr, restore-keys: rank-fr- }
+      - name: Unpack
+        env: { K: '${{ secrets.PV_KEY }}' }
+        run: |
+          mkdir -p s && openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in job.enc | tar xzf - -C s
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Work
+        env: { CMD: '${{ matrix.cmd }}', DRIVE_UPLOAD_URL: '${{ secrets.DRIVE_UPLOAD_URL }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: cd s && mkdir -p o && bash -c "$CMD"
+      - env: { K: '${{ secrets.PV_KEY }}' }
+        if: always()
+        run: tar czf - -C s o | openssl enc -aes-256-cbc -pbkdf2 -pass env:K -out o.enc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'w${{ strategy.job-index }}', path: o.enc, retention-days: 5 }
+  join:
+    needs: [setup, work]
+    if: needs.setup.outputs.join != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: /tmp/src, key: rank-src-v1 }
+      - uses: actions/download-artifact@v4
+        with: { path: w }
+      - name: Join
+        env: { K: '${{ secrets.PV_KEY }}', CMD: '${{ needs.setup.outputs.join }}', DRIVE_UPLOAD_URL: '${{ secrets.DRIVE_UPLOAD_URL }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p s && openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in job.enc | tar xzf - -C s
+          for f in w/*/o.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in $f | tar xzf - -C s; done
+          cd s && bash -c "$CMD"
+      - env: { K: '${{ secrets.PV_KEY }}' }
+        if: always()
+        run: tar czf - -C s out | openssl enc -aes-256-cbc -pbkdf2 -pass env:K -out o.enc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: joined, path: o.enc, retention-days: 5 }
