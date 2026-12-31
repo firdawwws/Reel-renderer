@@ -30,7 +30,7 @@ jobs:
       - uses: actions/cache/save@v4
         if: steps.c.outputs.cache-hit != 'true'
         with: { path: /tmp/src, key: rank-src-v1 }
-      - run: python3 prep.py
+      - run: pip install -q --break-system-packages numpy faster-whisper && python3 prep.py
       - env: { K: '${{ secrets.PV_KEY }}' }
         run: tar czf - o | openssl enc -aes-256-cbc -pbkdf2 -pass env:K -out o.enc
       - uses: actions/upload-artifact@v4

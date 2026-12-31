@@ -1,5 +1,5 @@
 import subprocess,json,os,sys
-subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','faster-whisper'],check=True)
+
 import numpy as np
 from faster_whisper import WhisperModel
 os.makedirs('o',exist_ok=True)
