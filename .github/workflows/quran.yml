@@ -1,0 +1,24 @@
+name: quran
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: 'JSON list, e.g. ["Y08"]', required: true}
+      tag: {description: release holding the parts, required: true, default: quran-b2}
+permissions: {contents: read}
+jobs:
+  make:
+    strategy: {fail-fast: false, matrix: {id: '${{ fromJSON(inputs.ids) }}'}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {ID: '${{ matrix.id }}', TAG: '${{ inputs.tag }}', GH_TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p common.tar -p "$ID.tar"
+          tar xf common.tar; tar xf "$ID.tar"; mkdir -p out
+          node comp.mjs "$ID"
+          ffprobe -v error -show_entries stream=width,height,sample_aspect_ratio,nb_frames:format=duration -of csv=p=0 out/$ID.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: 'out/${{ matrix.id }}.mp4', retention-days: 7, if-no-files-found: error}
