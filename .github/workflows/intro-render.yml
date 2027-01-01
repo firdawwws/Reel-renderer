@@ -24,6 +24,8 @@ jobs:
         with: { path: /tmp/src, key: rank-src-v1 }
       - uses: actions/cache/restore@v4
         with: { path: /tmp/fr, key: rank-fr, restore-keys: rank-fr- }
+      - uses: actions/cache/restore@v4
+        with: { path: /tmp/fin, key: rank-fin, restore-keys: rank-fin- }
       - name: Unpack
         env: { K: '${{ secrets.PV_KEY }}' }
         run: |
@@ -59,6 +61,9 @@ jobs:
       - uses: actions/cache/save@v4
         if: hashFiles('s/savefr') != ''
         with: { path: /tmp/fr, key: 'rank-fr-${{ github.run_id }}' }
+      - uses: actions/cache/save@v4
+        if: hashFiles('s/savefin') != ''
+        with: { path: /tmp/fin, key: 'rank-fin-${{ github.run_id }}' }
       - env: { K: '${{ secrets.PV_KEY }}' }
         if: always()
         run: tar czf - -C s out | openssl enc -aes-256-cbc -pbkdf2 -pass env:K -out o.enc
