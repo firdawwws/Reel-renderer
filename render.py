@@ -363,7 +363,9 @@ def image_png(it, path):
     x, y = int(W * float(it.get('x', 50)) / 100 - w / 2), int(H * float(it.get('y', 45)) / 100 - h / 2)
     if it.get('raw'):  # cut-out graphic: place as is, keep its own alpha
         frame = Image.new('RGBA', (W, H), (0, 0, 0, 0)); frame.alpha_composite(im, (max(x, 0), max(y, 0))); frame.save(path); return
-    mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=28, fill=255)
+    if it.get('r', 28) == 0:  # square corners, no shadow (reference look)
+        frame = Image.new('RGBA', (W, H), (0, 0, 0, 0)); frame.paste(im, (x, y)); frame.save(path); return
+    mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=int(it.get('r', 28)), fill=255)
     frame = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); shadow.paste((0, 0, 0, 90), (x, y + 10), mask)
     frame = Image.alpha_composite(frame, shadow.filter(ImageFilter.GaussianBlur(18)))
@@ -547,6 +549,16 @@ def render(job, src, outdir):
         text_png(p, hook['text'].strip(), hook.get('style', 'box'), int(hook.get('size', 58)), float(hook.get('y', 14)), hook.get('bg') == 'black', bool(hook.get('italic')))
         secs = float(hook.get('secs', 0) or 0)
         overlays.append((p, 0, secs if secs > 0 else out_dur + 1, crop_png(p)))
+    for k, tx in enumerate(job.get('texts') or []):  # fixed text between two source times, e.g. a title under the hook pictures
+        from PIL import Image as _I, ImageDraw as _D
+        keep_font, FONT_JOB = FONT_JOB, tx.get('font') or FONT_JOB
+        sz, mw = int(tx.get('size', 48)), int(tx.get('maxw', 850)); dd = _D.Draw(_I.new('RGBA', (8, 8)))
+        while sz > 24 and max(dd.textlength(l, font=font(800, sz)) for l in tx['text'].split('\n')) > mw:
+            sz -= 1
+        p = os.path.join(tmp, f'tx{k:02d}.png')
+        text_png(p, tx['text'], tx.get('style', 'plain'), sz, float(tx['y']), max_w=mw + 20)
+        FONT_JOB = keep_font
+        overlays.append((p, src_to_out(float(tx['s']), segs), src_to_out(float(tx['e']), segs), crop_png(p)))
     cap = job.get('cap') or {}
     style = cap.get('style', 'plain')
     # emphasis words: big coloured text that replaces the captions while it shows
@@ -714,6 +726,11 @@ def render(job, src, outdir):
     cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-movflags', '+faststart', preview]
     sh(cmd)
     sh(['ffmpeg', '-y', '-v', 'error', '-i', final, '-vf', f'fps=1/{max(out_dur / 8, 0.5):.3f},scale={W // 4}:{H // 4},tile=8x1', '-frames:v', '1', os.path.join(outdir, 'sheet.jpg')])
+    if job.get('check_every'):  # small frames of the finished file, start to end, plus full-size ones
+        n = int(out_dur / float(job['check_every'])) + 1
+        sh(['ffmpeg', '-y', '-v', 'error', '-i', final, '-vf', f"fps=1/{float(job['check_every'])}:start_time=0:round=down,scale=300:-2,tile=8x{-(-n // 8)}", '-frames:v', '1', '-q:v', '4', os.path.join(outdir, 'frames.jpg')])
+        for k, t in enumerate(job.get('check_at') or []):
+            sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(t if t >= 0 else out_dur + t), '-i', final, '-frames:v', '1', '-q:v', '3', os.path.join(outdir, f'full{k}.jpg')])
     json.dump({'segments': segs, 'captions': cap_list, 'out_dur': out_dur,
                'broll': [{k: v for k, v in br.items() if k in ('name', 'a', 'b')} for br in brolls],
                'sfx': [{k: v for k, v in sx.items() if k in ('name', 't')} for sx in sfxs], 'zooms': zooms},
