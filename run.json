@@ -1,1 +1,1 @@
-{"cmds":["pip install -q --break-system-packages requests && mkdir -p o && ffprobe -v error -show_entries format=duration,size -of csv=p=0 /tmp/fin/full.mp4 > o/up.txt && test $(stat -c %s /tmp/fin/full.mp4) = 52112800 && python3 put.py /tmp/fin/full.mp4 \"Ranking video - intro sample V1.mp4\" \"Ranking video - intro sample\" && cat out/put.txt >> o/up.txt"],"join":"mkdir -p out; cp o/up.txt out/; echo ok > out/log.txt","n":1798813553811}
+{"cmds":["bash ref.sh RP2aLJEIxQs 0 60","bash ref.sh 1-izXBhkiHw 0 60"],"join":"mkdir -p out; cp o/* out/","n":1798832507824}
