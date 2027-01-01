@@ -56,6 +56,9 @@ jobs:
           mkdir -p s && openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in job.enc | tar xzf - -C s
           for f in w/*/o.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in $f | tar xzf - -C s; done
           cd s && bash -c "$CMD"
+      - uses: actions/cache/save@v4
+        if: hashFiles('s/savefr') != ''
+        with: { path: /tmp/fr, key: 'rank-fr-${{ github.run_id }}' }
       - env: { K: '${{ secrets.PV_KEY }}' }
         if: always()
         run: tar czf - -C s out | openssl enc -aes-256-cbc -pbkdf2 -pass env:K -out o.enc
