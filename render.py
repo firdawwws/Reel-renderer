@@ -197,6 +197,7 @@ def src_to_out(t, segs):
 
 def caption_groups(words, n, max_gap=0.5):
     groups, cur = [], []
+    by_hand = any(w.get('br') for w in words)  # lines chosen by hand: a word with "br" ends its line
     def flush():
         nonlocal cur
         if cur:
@@ -209,7 +210,7 @@ def caption_groups(words, n, max_gap=0.5):
         if cur and w['s'] - cur[-1]['e'] > max_gap:
             flush()
         cur.append(w)
-        if len(cur) >= n or re.search(r'[.?!,;:]$', w['t']):
+        if (w.get('br') if by_hand else (len(cur) >= n or re.search(r'[.?!,;:]$', w['t']))):
             flush()
     flush()
     return [{'text': re.sub(r'[.,;:]$', '', ' '.join(w['t'] for w in g)), 's': g[0]['s'], 'e': g[-1]['e']} for g in groups]
