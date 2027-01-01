@@ -1,0 +1,24 @@
+{
+ "job": "hhb-j2-f2",
+ "step": "still",
+ "started": "2027-01-01T21:21:33Z",
+ "source": {
+  "duration": 53.4,
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "mb": 130.8,
+  "fps": "60/1",
+  "pix": "yuv420p",
+  "transfer": null,
+  "sar": "1:1",
+  "rot": [],
+  "bitrate": "20292729"
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg"
+ ],
+ "ok": true,
+ "finished": "2027-01-01T21:21:38Z"
+}

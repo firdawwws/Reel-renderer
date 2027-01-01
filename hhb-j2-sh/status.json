@@ -1,0 +1,26 @@
+{
+ "job": "hhb-j2-sh",
+ "step": "sheets",
+ "started": "2027-01-01T20:49:47Z",
+ "source": {
+  "duration": 91.06,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 196.1,
+  "fps": "1092600/18211",
+  "pix": "yuv420p",
+  "transfer": "bt709",
+  "sar": null,
+  "rot": [
+   -90
+  ],
+  "bitrate": "17809245"
+ },
+ "sheets": [
+  "sheet00.jpg"
+ ],
+ "duration": 91.055,
+ "ok": true,
+ "finished": "2027-01-01T20:50:17Z"
+}

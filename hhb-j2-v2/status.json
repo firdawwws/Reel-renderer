@@ -1,0 +1,141 @@
+{
+ "job": "hhb-j2-v2",
+ "step": "render",
+ "started": "2027-01-01T21:10:56Z",
+ "source": {
+  "duration": 91.06,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 196.1,
+  "fps": "1092600/18211",
+  "pix": "yuv420p",
+  "transfer": "bt709",
+  "sar": null,
+  "rot": [
+   -90
+  ],
+  "bitrate": "17809245"
+ },
+ "result": {
+  "raw_s": 91.06,
+  "final_s": 53.325,
+  "pieces": 21,
+  "captions": 48,
+  "broll": 0,
+  "sfx": 0,
+  "final_mb": 130.8,
+  "preview_mb": 2.1
+ },
+ "check": {
+  "silences_over_0.35s": 1,
+  "longest_silence_s": 0.48,
+  "words_matched": "184/185",
+  "caption_offset_median_s": 0.033,
+  "caption_offset_p90_s": 0.07,
+  "caption_offset_max_s": 0.30799999999999805
+ },
+ "edges": {
+  "cuts": 20,
+  "cuts_on_voice": 0,
+  "at_src": [],
+  "thr_db": -37.7
+ },
+ "recovered": [],
+ "clamped": [],
+ "accent_skipped": [],
+ "segs": [
+  [
+   0.412,
+   4.24
+  ],
+  [
+   12.323,
+   15.325
+  ],
+  [
+   15.388,
+   18.485
+  ],
+  [
+   18.611,
+   20.354
+  ],
+  [
+   21.468,
+   24.043
+  ],
+  [
+   29.366,
+   33.625
+  ],
+  [
+   34.906,
+   36.84
+  ],
+  [
+   37.122,
+   40.23
+  ],
+  [
+   40.341,
+   41.854
+  ],
+  [
+   43.765,
+   45.361
+  ],
+  [
+   45.472,
+   49.89
+  ],
+  [
+   50.053,
+   52.305
+  ],
+  [
+   56.649,
+   58.924
+  ],
+  [
+   60.006,
+   62.419
+  ],
+  [
+   63.132,
+   64.985
+  ],
+  [
+   65.086,
+   67.602
+  ],
+  [
+   67.703,
+   68.684
+  ],
+  [
+   70.547,
+   73.161
+  ],
+  [
+   73.787,
+   75.03
+  ],
+  [
+   81.291,
+   84.6
+  ],
+  [
+   88.032,
+   90.828
+  ]
+ ],
+ "listen": {
+  "issues": 0,
+  "model": "gemini-3.7-flash",
+  "failed": false
+ },
+ "drive": "1PKBRYxFhAStiM4CJLlEEkbYA7YAZtwvg",
+ "ok": true,
+ "finished": "2027-01-01T21:18:26Z"
+}

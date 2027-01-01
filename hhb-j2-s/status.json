@@ -1,0 +1,29 @@
+{
+ "job": "hhb-j2-s",
+ "step": "still",
+ "started": "2027-01-01T20:49:39Z",
+ "source": {
+  "duration": 91.06,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 196.1,
+  "fps": "1092600/18211",
+  "pix": "yuv420p",
+  "transfer": "bt709",
+  "sar": null,
+  "rot": [
+   -90
+  ],
+  "bitrate": "17809245"
+ },
+ "stills": [
+  "still0.jpg",
+  "still1.jpg",
+  "still2.jpg",
+  "still3.jpg",
+  "still4.jpg"
+ ],
+ "ok": true,
+ "finished": "2027-01-01T20:49:41Z"
+}

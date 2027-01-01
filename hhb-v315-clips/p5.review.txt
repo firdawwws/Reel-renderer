@@ -1,0 +1,2 @@
+model gemini-3.6-flash; 0 of 1 phrases dropped
+     0: [0] she takes on this advice.

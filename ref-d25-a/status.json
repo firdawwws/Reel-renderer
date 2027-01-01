@@ -1,0 +1,17 @@
+{
+ "job": "ref-d25-a",
+ "step": "transcribe",
+ "started": "2026-12-25T22:23:58Z",
+ "source": {
+  "duration": 38.15,
+  "codec": "vp9",
+  "w": 1080,
+  "h": 1920,
+  "mb": 7.6
+ },
+ "words": 152,
+ "text": "three habits that will increase your barakah. Number one, giving charity. Giving charity consistently, even if it's in small amounts, is better than giving in large amounts every now and then, as long as it's within your means. The Prophet saw said, the most beloved deeds are the ones that are done consistently, even if they are small. Number two, maintaining your five daily prayers. The Prophet described the five daily prayers as a vital spiritual. Cleansing comparing it to a great river running through your door in which you take a bath in five times a day Prayer is not only a means of forgiveness But it's also a source of Baraka strengthening our connection with Allah and protecting us from evil And number three controlling your haram desires and replacing them with good deeds Whoever leaves out haram for the sake of Allah you will replace it with unimaginable things",
+ "proxy_mb": 4.5,
+ "ok": true,
+ "finished": "2026-12-25T22:24:19Z"
+}

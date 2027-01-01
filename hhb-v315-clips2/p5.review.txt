@@ -1,0 +1,2 @@
+model gemini-3.6-flash; 0 of 1 phrases dropped
+     0: [2] When you go back to Socks 3000, back to Air Force, Air Force is 10k.

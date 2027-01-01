@@ -1,0 +1,17 @@
+{
+ "job": "hhb-d25-r2",
+ "step": "transcribe",
+ "started": "2026-12-25T21:53:05Z",
+ "source": {
+  "duration": 71.15,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 153.7
+ },
+ "words": 138,
+ "text": "Actually, the literal reason what you're doing is hard makes it worthwhile. If everything was easy, if getting a six pack was easy, if getting strong was easy, if making money was easy, it would have no value at all. So the little fact that it being hard? So the exact reason you want to quit is because it's hard is the same reason which makes it valuable and makes it worth it in the long run. Imagine what you're trying right now is a gate from Allah that Allah has guided you to. Don't close it because of your laziness. And this is an advice to myself And if you see that... And Allah says that if you are grateful, He will surely give you more. And if you are ungrateful, then indeed His punishment is severe.",
+ "proxy_mb": 8.3,
+ "ok": true,
+ "finished": "2026-12-25T21:53:55Z"
+}

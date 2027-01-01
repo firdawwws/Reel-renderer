@@ -1,0 +1,12 @@
+{
+ "part": 5,
+ "job": "5",
+ "stage": "transcribe",
+ "started": "18:40:38",
+ "words": 5,
+ "phrases": 1,
+ "dropped": 0,
+ "model": "gemini-3.6-flash",
+ "ok": true,
+ "finished": "18:44:19"
+}

@@ -1,0 +1,6 @@
+model gemini-3.8-flash; 2 of 5 phrases dropped
+     0: [0] the Ummah and solve the problems of people in the Ummah.
+DROP 1: [3] Number one,   <abandoned start>
+DROP 2: [4] what you need to do for TikTok shop, right?   <abandoned start>
+     3: [6] TikTok shop,
+     4: [7] in short, is basically a marketplace on TikTok.

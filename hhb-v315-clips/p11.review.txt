@@ -1,0 +1,6 @@
+model gemini-3.6-flash; 1 of 5 phrases dropped
+     0: [0] speaking to who he's selling to,
+     1: [2] essential for Muslim brothers.
+DROP 2: [4] Again,   <filler word and false start before continuing the sentence>
+     3: [4] later on showing the problem solving where he bends his knee
+     4: [8] and shows that you can move around a lot and pray in these and it won't reveal your aura.

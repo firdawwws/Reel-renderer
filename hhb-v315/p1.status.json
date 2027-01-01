@@ -1,0 +1,37 @@
+{
+ "part": 1,
+ "job": "1",
+ "stage": "render",
+ "started": "19:33:49",
+ "overlays": [],
+ "result": {
+  "raw_s": 935.4,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "pieces": 75,
+  "cards": [],
+  "marks": [],
+  "voice": {
+   "speech_db": 72.6,
+   "noise_db": 39.1,
+   "thr_db": 54.6
+  },
+  "out_s": 898.02,
+  "out_streams": [
+   [
+    "video",
+    "898.000000"
+   ],
+   [
+    "audio",
+    "898.021333"
+   ]
+  ]
+ },
+ "drive": "17oGoMRCWQDglDl1vBSJ3LaIEHGigb-7-",
+ "ok": true,
+ "finished": "19:51:23"
+}

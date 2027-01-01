@@ -1,0 +1,15 @@
+{
+ "job": "hhb-j2-low",
+ "step": "lowres",
+ "started": "2027-01-01T20:42:12Z",
+ "source": {
+  "duration": 91.06,
+  "codec": "hevc",
+  "w": 1920,
+  "h": 1080,
+  "mb": 196.1
+ },
+ "mb": 5.4,
+ "ok": true,
+ "finished": "2027-01-01T20:43:07Z"
+}

@@ -1,0 +1,10 @@
+{
+ "job": "public-j2",
+ "step": "public",
+ "started": "2027-01-01T21:28:19Z",
+ "public": [
+  200
+ ],
+ "ok": true,
+ "finished": "2027-01-01T21:28:21Z"
+}
