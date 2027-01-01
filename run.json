@@ -1,1 +1,1 @@
-{"cmds":["DSF=0.66666667 node render.mjs 1 7 18","DSF=0.66666667 node render.mjs 1 8 18","DSF=0.66666667 node render.mjs 1 9 18"],"from":"53198083720","join":"VS=1 bash join.sh; cp out/v1_sheet3.jpg out/keep.jpg; python3 put.py /tmp/fin/v1.mp4 \"Intro sample - white - 90 seconds.mp4\" \"Ranking video - intro sample\" && cat out/put.txt","n":1798837437605}
+{"cmds":["true"],"join":"bash var2.sh","n":1798837887845}
