@@ -1,1 +1,1 @@
-{"cmds":["true"],"from":"53193715737","join":"set -e; ls -la /tmp/fr | head -40; cp o/more/more.mov /tmp/fr/more.mov; mkdir -p out; python3 -c \"print(1)\"; ls -la /tmp/fr > out/ls.txt; touch savefr","n":1798835156027}
+{"cmds":["bash off.sh","DSF=0.5 node still.mjs 1 65.8,66.8,68.3,69.5,71.2","DSF=0.5 node still.mjs 1 72.7,73.4,74.2,75.4,77.4","DSF=0.5 node still.mjs 1 80.6,81.7,82.6,83.4","DSF=0.5 node still.mjs 1 84.8,85.5,86.9,87.6"],"join":"mkdir -p out; cp o/st/* out/; cp o/out/* out/","n":1798835274736}
