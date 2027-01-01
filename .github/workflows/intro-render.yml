@@ -32,7 +32,7 @@ jobs:
           mkdir -p s && openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in job.enc | tar xzf - -C s
           command -v ffmpeg || (curl -sL --retry 4 -m 120 https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz | tar xJf - -C /tmp && sudo cp /tmp/ffmpeg-master-latest-linux64-gpl/bin/ff* /usr/local/bin/)
       - name: Work
-        env: { CMD: '${{ matrix.cmd }}', DRIVE_UPLOAD_URL: '${{ secrets.DRIVE_UPLOAD_URL }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        env: { CMD: '${{ matrix.cmd }}', ID: '${{ secrets.RANK_PHONE }}', DRIVE_UPLOAD_URL: '${{ secrets.DRIVE_UPLOAD_URL }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
         run: cd s && mkdir -p o && bash -c "$CMD"
       - env: { K: '${{ secrets.PV_KEY }}' }
         if: always()
