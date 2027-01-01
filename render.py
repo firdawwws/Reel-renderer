@@ -490,11 +490,12 @@ def lift_filter(kf, s0, i, T=260):
 
 
 def render(job, src, outdir):
-    global W, H, FONT_JOB
+    global W, H, FPS, FONT_JOB
     FONT_JOB = job.get('font')
     import fx
     W, H = (1920, 1080) if job.get('landscape') else (1080, 1920)
     fx.W, fx.H = W, H
+    FPS = int(job.get('fps', 30)); fx.FPS = FPS  # 60 for clips filmed at 60
     fr = job.get('frame')  # layout editor: {"x","y","scale"} = top-left and zoom of the 1080x1920 picture
     reframe = ''
     if fr:
@@ -707,8 +708,8 @@ def render(job, src, outdir):
     open(script, 'w').write(';\n'.join(fc))
     final, preview = os.path.join(outdir, 'final.mp4'), os.path.join(outdir, 'preview.mp4')
     cmd += ['-filter_complex_script', script]
-    cmd += ['-map', '[vf]'] + (['-map', '[af]', '-c:a', 'aac', '-b:a', '160k'] if has_audio else [])
-    cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(job.get('crf', 26)), '-maxrate', job.get('maxrate', '3M'), '-bufsize', job.get('bufsize', '6M'), '-pix_fmt', 'yuv420p', '-r', str(FPS), '-movflags', '+faststart', final]
+    cmd += ['-map', '[vf]'] + (['-map', '[af]', '-c:a', 'aac', '-b:a', job.get('abr', '160k')] if has_audio else [])
+    cmd += ['-c:v', 'libx264', '-preset', job.get('preset', 'veryfast'), '-crf', str(job.get('crf', 26)), '-maxrate', job.get('maxrate', '3M'), '-bufsize', job.get('bufsize', '6M'), '-pix_fmt', 'yuv420p', '-r', str(FPS), '-movflags', '+faststart', final]
     cmd += ['-map', '[vp]'] + (['-map', '[ap]', '-c:a', 'aac', '-b:a', '96k'] if has_audio else [])
     cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-movflags', '+faststart', preview]
     sh(cmd)
@@ -952,7 +953,8 @@ def main(job_path):
         src = os.path.join(ROOT, job['file']) if job.get('file') else get_url(job['url']) if job.get('url') else join_videos(job['drive_ids']) if job.get('drive_ids') else get_video(job['drive_id'])
         info = probe(src)
         v = next(s for s in info['streams'] if s['codec_type'] == 'video')
-        status['source'] = {'duration': round(float(info['format']['duration']), 2), 'codec': v.get('codec_name'), 'w': v.get('width'), 'h': v.get('height'), 'mb': round(os.path.getsize(src) / 1048576, 1)}
+        status['source'] = {'duration': round(float(info['format']['duration']), 2), 'codec': v.get('codec_name'), 'w': v.get('width'), 'h': v.get('height'), 'mb': round(os.path.getsize(src) / 1048576, 1),
+                            'fps': v.get('avg_frame_rate'), 'pix': v.get('pix_fmt'), 'transfer': v.get('color_transfer'), 'sar': v.get('sample_aspect_ratio'), 'rot': [d.get('rotation') for d in v.get('side_data_list') or []], 'bitrate': v.get('bit_rate')}
         if job.get('step') == 'fetch':  # working copy for local study/tests
             import shutil
             if job.get('scale'):
